@@ -1,9 +1,13 @@
 {
   "name": "dspre-xaml-preview",
   "displayName": "DSPRE XAML Preview",
-  "description": "Previews DSPRE's views for any game and language, with no ROM.",
-  "version": "0.1.0",
-  "publisher": "ds-pokemon-rom-editor",
+  "description": "Shows DSPRE's Avalonia views for any game and language, with dummy data and no ROM.",
+  "icon": "media/icon.png",
+  "version": "0.2.0",
+  "publisher": "Mixone",
+  "author": {
+    "name": "Shuckle Lord Mixone"
+  },
   "license": "AGPL-3.0-only",
   "private": true,
   "repository": {
@@ -69,5 +73,21 @@
         }
       }
     }
+  },
+  "keywords": [
+    "dspre",
+    "pokemon",
+    "nds",
+    "avalonia",
+    "xaml",
+    "preview"
+  ],
+  "homepage": "https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer/issues"
+  },
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
   }
 }

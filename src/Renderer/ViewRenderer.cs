@@ -38,6 +38,11 @@ namespace Dspre.Viewer.Renderer
         public double Y { get; set; }
         public double W { get; set; }
         public double H { get; set; }
+        /// <summary>The parent element, as "line:column".</summary>
+        public string P { get; set; }
+        /// <summary>Layout values: name to [value, source].</summary>
+        public Dictionary<string, string[]> S { get; set; }
+        public GridLines G { get; set; }
     }
 
     internal sealed class RenderResult
@@ -52,6 +57,11 @@ namespace Dspre.Viewer.Renderer
         public bool DummyData { get; set; }
         public List<string> DummyProblems { get; set; }
         public string Note { get; set; }
+        /// <summary>Why DSPRE doesn't open this editor for the chosen dump and switches.</summary>
+        public string Closed { get; set; }
+        /// <summary>The switches that change whether DSPRE opens it: "beta", "hgEngine".</summary>
+        public List<string> Depends { get; set; }
+        public List<GatedPart> Gates { get; set; }
     }
 
     /// <summary>
@@ -64,9 +74,24 @@ namespace Dspre.Viewer.Renderer
         /// <summary>After a drawing throws, Avalonia may not draw again in this process.</summary>
         public static bool Tainted { get; private set; }
 
+        // The last window drawn, kept open for input until the next drawing.
+        private sealed class LiveView
+        {
+            public Window Window;
+            public Control Control;
+            public string Path;
+            public string Key;
+            public bool Running;
+            public RenderResult Drawn;
+        }
+
+        private static LiveView _live;
+
+        public static bool CanTakeInput(string key) => _live != null && _live.Key == key && _live.Window.IsVisible;
+
         /// <summary>Null when the XAML has errors, which go into <paramref name="errors"/>.</summary>
         public static RenderResult Render(string xaml, string path, string projectDir, double width, double height, List<XamlError> errors,
-            string dummyDir = null)
+            string dummyDir = null, string key = null)
         {
             Stopwatch watch = Stopwatch.StartNew();
             // The answers to DSPRE's ROM reads are in place before its code runs while loading.
@@ -112,7 +137,17 @@ namespace Dspre.Viewer.Renderer
                 }
             }
 
+            // Only after a good load, so a typo keeps the chosen tabs.
+            Interaction.State state = null;
+            if (_live != null && _live.Path == path && _live.Window.IsVisible)
+            {
+                try { state = Interaction.State.Take(_live.Window); }
+                catch (Exception e) { Console.Error.WriteLine("Keeping tabs and scrolling failed: " + e.Message); }
+            }
+            CloseLive();
+
             Window window = null;
+            bool keep = false;
             try
             {
                 Control control = loaded as Control;
@@ -133,7 +168,10 @@ namespace Dspre.Viewer.Renderer
                 if (dummy != null) result.DummyProblems.AddRange(dummy.ReadProblems);
                 bool filled = dummy != null && dummy.Has(rootView);
                 // A "live" entry runs the view as in DSPRE, so its tabs set themselves up on first show.
-                if (filled && dummy.IsLive(rootView)) DumpSwitches.SetDesignMode(false);
+                bool running = filled && dummy.IsLive(rootView);
+                if (running) DumpSwitches.SetDesignMode(false);
+                result.Depends = new List<string>();
+                result.Closed = Availability.Closed(rootView, result.Depends);
                 if (filled) vm = dummy.Fill(rootView, vm, result.DummyProblems);
                 result.DummyData = filled;
                 object context = filled ? dummy.Use(rootView, vm) : vm;
@@ -156,18 +194,13 @@ namespace Dspre.Viewer.Renderer
                     if (context != vm && context != null) RaiseAllChanged(context);
                     Flush();
                 }
-                using (Bitmap frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("No frame was drawn."))
-                using (MemoryStream png = new MemoryStream())
-                {
-                    frame.Save(png, PngBitmapEncoderOptions.Default);
-                    result.Png = Convert.ToBase64String(png.ToArray());
-                    result.Width = frame.PixelSize.Width;
-                    result.Height = frame.PixelSize.Height;
-                }
-                result.Elements = ElementsOf(window);
+                state?.Apply(window, Flush);
+                Capture(window, control, result);
                 result.DummyProblems.AddRange(Host.HandlerErrors);
                 result.DummyProblems.AddRange(DspreLog.Take());
                 result.Ms = watch.ElapsedMilliseconds;
+                _live = new LiveView { Window = window, Control = control, Path = path, Key = key, Running = running, Drawn = result };
+                keep = true;
                 return result;
             }
             catch (Exception e)
@@ -177,10 +210,95 @@ namespace Dspre.Viewer.Renderer
             }
             finally
             {
-                window?.Close();
-                Flush();
+                if (!keep)
+                {
+                    window?.Close();
+                    Flush();
+                }
                 DumpSwitches.SetDesignMode(true);
             }
+        }
+
+        /// <summary>
+        /// Passes input to the last drawing and draws it again. Null when its window closed itself.
+        /// </summary>
+        public static RenderResult Input(List<InputEvent> events)
+        {
+            Stopwatch watch = Stopwatch.StartNew();
+            LiveView live = _live;
+            Host.HandlerErrors.Clear();
+            DspreLog.Take();
+            RenderResult result = new RenderResult
+            {
+                Note = live.Drawn.Note, DummyData = live.Drawn.DummyData, Closed = live.Drawn.Closed, Depends = live.Drawn.Depends,
+                DummyProblems = new List<string>(),
+            };
+            if (live.Running) DumpSwitches.SetDesignMode(false);
+            try
+            {
+                foreach (InputEvent e in events)
+                {
+                    // A handler that throws is reported like one that fails while drawing.
+                    try { Interaction.Apply(live.Window, e); }
+                    catch (Exception x) { result.DummyProblems.Add("DSPRE code: " + Describe(x)); }
+                    Flush();
+                }
+            }
+            finally
+            {
+                DumpSwitches.SetDesignMode(true);
+                // DSPRE may have saved into the dummy archive files.
+                DummyData.Forget();
+            }
+            if (!live.Window.IsVisible)
+            {
+                _live = null;
+                return null;
+            }
+            try
+            {
+                Capture(live.Window, live.Control, result);
+            }
+            catch (Exception e)
+            {
+                Tainted = true;
+                CloseLive();
+                return new RenderResult { Error = Describe(e), Ms = watch.ElapsedMilliseconds };
+            }
+            result.DummyProblems.AddRange(Host.HandlerErrors);
+            result.DummyProblems.AddRange(DspreLog.Take());
+            result.Ms = watch.ElapsedMilliseconds;
+            return result;
+        }
+
+        private static void CloseLive()
+        {
+            if (_live == null) return;
+            Window window = _live.Window;
+            _live = null;
+            try
+            {
+                window.Close();
+                Flush();
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine("Closing the last drawing failed: " + e.Message);
+            }
+        }
+
+        private static void Capture(Window window, Control control, RenderResult result)
+        {
+            using (Bitmap frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("No frame was drawn."))
+            using (MemoryStream png = new MemoryStream())
+            {
+                frame.Save(png, PngBitmapEncoderOptions.Default);
+                result.Png = Convert.ToBase64String(png.ToArray());
+                result.Width = frame.PixelSize.Width;
+                result.Height = frame.PixelSize.Height;
+            }
+            result.Elements = ElementsOf(window);
+            result.Gates = Availability.Parts(control);
         }
 
         // A style or resource file is drawn inside its Design.PreviewWith control.
@@ -277,7 +395,11 @@ namespace Dspre.Viewer.Renderer
             {
                 XamlSourceInfo info = XamlSourceInfo.GetXamlSourceInfo(c);
                 if (info == null) continue;
-                Element e = new Element { L = info.LineNumber, C = info.LinePosition, T = c.GetType().Name, N = c.Name };
+                Element e = new Element
+                {
+                    L = info.LineNumber, C = info.LinePosition, T = c.GetType().Name, N = c.Name,
+                    P = Layout.ParentKey(c), S = Layout.Values(c), G = Layout.Lines(c),
+                };
                 Point? origin = c.TranslatePoint(new Point(0, 0), window);
                 e.V = c.IsEffectivelyVisible && origin != null && c.Bounds.Width > 0 && c.Bounds.Height > 0;
                 if (origin is Point o)

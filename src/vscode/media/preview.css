@@ -29,3 +29,38 @@ button { cursor: pointer; }
 .list li b { font-weight: 600; }
 .list li span { color: var(--vscode-descriptionForeground); }
 .errors li { color: var(--vscode-errorForeground); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; align-items: start; }
+.work:has(.sizes[hidden]) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 720px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.sizes { position: sticky; top: 48px; padding: 8px; border: 1px solid var(--vscode-panel-border); border-radius: 2px; }
+.sizes p { margin: 4px 0; }
+.crumbs { line-height: 1.6; }
+.where, .hint { color: var(--vscode-descriptionForeground); }
+.fields { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.fields th { text-align: left; font-weight: normal; padding: 2px 8px 2px 0; white-space: nowrap; color: var(--vscode-descriptionForeground); }
+.fields td { width: 100%; padding: 2px 0; }
+.fields input, .fields select { width: 100%; }
+input { font: inherit; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); border-radius: 2px; padding: 2px 4px; }
+input::placeholder { color: var(--vscode-input-placeholderForeground); }
+input.bad { border-color: var(--vscode-inputValidation-errorBorder); }
+.from { font-family: var(--vscode-editor-font-family); overflow-wrap: anywhere; }
+button.link { padding: 0; border: 0; background: none; color: var(--vscode-textLink-foreground); }
+button.link:hover { text-decoration: underline; }
+.box.ghost { outline: 1px dashed var(--vscode-focusBorder); }
+.handle { position: absolute; z-index: 1; }
+.handle::after { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: var(--vscode-focusBorder); border: 1px solid var(--vscode-editor-background); }
+.handle.e { cursor: ew-resize; }
+.handle.s { cursor: ns-resize; }
+.handle.se { cursor: nwse-resize; }
+.gline { position: absolute; z-index: 1; }
+.gline::after { content: ""; position: absolute; border: 0 dashed var(--vscode-editorLink-activeForeground); }
+.gline.v { cursor: ew-resize; }
+.gline.v::after { left: -3px; width: 6px; top: 0; bottom: 0; border-left-width: 1px; margin-left: 2px; }
+.gline.h { cursor: ns-resize; }
+.gline.h::after { top: -3px; height: 6px; left: 0; right: 0; border-top-width: 1px; margin-top: 2px; }
+.check.quiet { opacity: .6; }
+.gated { margin: 4px 0; color: var(--vscode-descriptionForeground); }
+.gated ul { margin: 2px 0 0; padding-left: 18px; }
+.gate { color: var(--vscode-descriptionForeground); }
+.frame.use { cursor: default; }
+.frame:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }

@@ -26,6 +26,9 @@ namespace Dspre.Viewer.Renderer
         private static string _loadedFrom;
         private static DateTime _loadedTime;
 
+        /// <summary>Reads the file again next time, and writes its archive members back out.</summary>
+        public static void Forget() => _loadedFrom = null;
+
         /// <summary>The file in this folder, read again when it changes.</summary>
         public static DummyData For(string dir)
         {

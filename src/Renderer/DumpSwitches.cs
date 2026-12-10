@@ -63,6 +63,18 @@ namespace Dspre.Viewer.Renderer
             "SetMoveTextNumbers", "SetTypesTextNumber", "SetTrainerMessageTextNumber", "SetKoreanTextNumbers",
         };
 
+        private static string _loaded;
+
+        /// <summary>Starts a new session, like a ROM load, when the dump or hg-engine changes.</summary>
+        public static bool LoadAs(string dump, bool hgEngine)
+        {
+            string now = dump + "|" + hgEngine;
+            if (now == _loaded) return false;
+            _loaded = now;
+            ProjectSession.Began();
+            return true;
+        }
+
         /// <summary>An hg-engine folder project, as DSPRE's hg-engine gates check for.</summary>
         public static void SetHgEngine(bool on)
         {

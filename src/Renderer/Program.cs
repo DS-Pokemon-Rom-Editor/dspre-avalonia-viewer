@@ -27,6 +27,7 @@ namespace Dspre.Viewer.Renderer
             public bool HgEngine { get; set; }
             /// <summary>The folder holding dummy-data.json and its icons.</summary>
             public string DummyData { get; set; }
+            public List<InputEvent> Input { get; set; }
         }
 
         private sealed class Reply
@@ -103,11 +104,23 @@ namespace Dspre.Viewer.Renderer
         private static Reply Handle(Request request, List<DumpSwitches.Dump> known)
         {
             Reply reply = new Reply { Id = request.Id };
+            List<string> dumps = request.Dumps ?? new List<string>();
+            DumpSwitches.Dump only = dumps.Count == 1 ? known.FirstOrDefault(d => d.Key == dumps[0] || d.Id == dumps[0]) : null;
+            if (only != null && request.Input?.Count > 0 && ViewRenderer.CanTakeInput(KeyOf(request, only)))
+            {
+                RenderResult used = ViewRenderer.Input(request.Input);
+                if (used != null)
+                {
+                    used.Dump = only.Key;
+                    reply.Renders.Add(used);
+                    return reply;
+                }
+            }
             Host.SetBeta(request.Beta);
             Host.SetDark(request.Dark);
             DumpSwitches.SetHgEngine(request.HgEngine);
             // A dump is "IPKE:0", game code and revision.
-            foreach (string id in request.Dumps ?? new List<string>())
+            foreach (string id in dumps)
             {
                 DumpSwitches.Dump dump = known.FirstOrDefault(d => d.Key == id || d.Id == id);
                 if (dump == null)
@@ -116,14 +129,21 @@ namespace Dspre.Viewer.Renderer
                     continue;
                 }
                 DumpSwitches.Set(dump.Id, dump.Revision);
+                // A new session clears DSPRE's caches, including the dummy icons.
+                if (DumpSwitches.LoadAs(dump.Key, request.HgEngine)) DummyData.Forget();
                 RenderResult result = ViewRenderer.Render(request.Xaml ?? "", request.Path, request.ProjectDir, request.Width, request.Height, reply.Errors,
-                    request.DummyData);
+                    request.DummyData, KeyOf(request, dump));
                 if (result == null) break;
                 result.Dump = dump.Key;
                 reply.Renders.Add(result);
             }
             return reply;
         }
+
+        // Input reuses the last drawing only while this key matches.
+        private static string KeyOf(Request r, DumpSwitches.Dump dump) =>
+            string.Join("|", r.Path, Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(Encoding.UTF8.GetBytes(r.Xaml ?? ""))),
+                dump.Key, r.Width, r.Height, r.Dark, r.Beta, r.HgEngine, r.DummyData);
 
         private static int Once(string[] args, StreamWriter stdout)
         {
@@ -171,6 +191,10 @@ namespace Dspre.Viewer.Renderer
                     File.WriteAllBytes(Path.Combine(outDir, $"{Path.GetFileNameWithoutExtension(path)}-{tag}.png"), Convert.FromBase64String(r.Png));
                     Console.Error.WriteLine($"  {r.Dump}: {r.Ms} ms, {r.Elements.Count(e => e.V)} of {r.Elements.Count} elements shown"
                         + (r.DummyData ? ", dummy data" : ""));
+                    if (r.Closed != null) Console.Error.WriteLine("    closed in DSPRE: " + r.Closed);
+                    if (r.Depends?.Count > 0) Console.Error.WriteLine("    opening depends on: " + string.Join(", ", r.Depends));
+                    foreach (GatedPart g in r.Gates ?? new List<GatedPart>())
+                        Console.Error.WriteLine($"    {(g.Shown ? "shown" : "hidden")} {g.L}:{g.C} {g.Name} ({g.Toggle ?? "other"}): {g.Why}");
                     foreach (string problem in r.DummyProblems ?? new List<string>()) Console.Error.WriteLine("    dummy data: " + problem);
                     foreach (Element e in r.Elements.Where(e => e.V)) stdout.WriteLine($"{view}\t{tag}\t{e.L}:{e.C}\t{e.T}");
                 }

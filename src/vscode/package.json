@@ -3,7 +3,7 @@
   "displayName": "DSPRE XAML Preview",
   "description": "Shows DSPRE's Avalonia views for any game and language, with dummy data and no ROM.",
   "icon": "media/icon.png",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "Mixone",
   "author": {
     "name": "Shuckle Lord Mixone"

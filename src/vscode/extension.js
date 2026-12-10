@@ -102,7 +102,10 @@ class Preview {
         const ready = await this.host.ensure(root, line => this.post({ type: 'status', text: line, busy: true }));
         this.builtAt = Date.now();
         this.post({ type: 'dumps', dumps: ready.dumps });
+        // Catch changes made while VS Code was closed.
+        if (this.host.sourceNewer(root)) this.post({ type: 'stale', stale: true });
       }
+      this.watch(root);
       const [width, height] = SIZES[this.settings.size] || SIZES.view;
       const input = this.inputs.splice(0);
       const reply = await this.host.render({
@@ -117,6 +120,7 @@ class Preview {
         dummyData: dummyDataDir(this.context),
         input: input.length ? input : undefined,
       });
+      if (reply.notBuilt) this.post({ type: 'stale', stale: true });
       if (doc === this.doc) {
         this.post({ type: 'result', reply, file: path.basename(doc.fileName) });
         if (reply.renders.length) this.showNotes(this.notesFor(doc, reply.renders[0].gates || []));
@@ -129,6 +133,22 @@ class Preview {
       this.busy = false;
       if (this.again) { this.again = false; this.schedule(0); }
     }
+  }
+
+  /** Offers a rebuild when DSPRE's C# changes, from any editor, git or tool. */
+  watch(root) {
+    if (this.watched === root) return;
+    if (this.watcher) this.watcher.dispose();
+    this.watched = root;
+    this.watcher = vscode.workspace.createFileSystemWatcher(
+      new vscode.RelativePattern(vscode.Uri.file(root), '{DSPRE.Avalonia,DSPRE.Core}/**/*.{cs,csproj}'));
+    const changed = uri => {
+      if (!/[\\/](bin|obj)[\\/]/i.test(path.relative(root, uri.fsPath))) this.post({ type: 'stale', stale: true });
+    };
+    this.watcher.onDidChange(changed);
+    this.watcher.onDidCreate(changed);
+    this.watcher.onDidDelete(changed);
+    this.context.subscriptions.push(this.watcher);
   }
 
   /** Key of the dump matching the chosen game, language and revision, like "IPKE:0". */
@@ -315,12 +335,6 @@ function activate(context) {
     vscode.window.onDidChangeVisibleTextEditors(() => { if (preview.panel) preview.showNotes(preview.notes); }),
     vscode.window.onDidChangeTextEditorSelection(e => {
       if (preview.panel && e.textEditor.document === preview.doc) preview.post({ type: 'cursor', line: e.selections[0].active.line + 1, col: e.selections[0].active.character + 1 });
-    }),
-    // XAML shows as typed. Code-behind and view models need a build first.
-    vscode.workspace.onDidSaveTextDocument(doc => {
-      if (!preview.panel || !host.root || !doc.fileName.endsWith('.cs')) return;
-      const rel = path.relative(host.root, doc.fileName);
-      if (!rel.startsWith('..') && /^(DSPRE\.Avalonia|DSPRE\.Core)[\\/]/.test(rel)) preview.post({ type: 'stale', stale: true });
     }),
   );
   // Lets scripted checks change settings.

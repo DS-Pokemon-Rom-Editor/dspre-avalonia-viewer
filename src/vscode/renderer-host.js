@@ -9,6 +9,8 @@ const vscode = require('vscode');
 
 const EXE = process.platform === 'win32' ? 'dspre-viewer-renderer.exe' : 'dspre-viewer-renderer';
 const KEEP_BUILDS = 1;
+// obj holds generated .cs that every build rewrites.
+const SKIP_DIRS = new Set(['bin', 'obj']);
 
 class RendererHost {
   /** @param {vscode.ExtensionContext} context @param {vscode.OutputChannel} log */
@@ -53,6 +55,21 @@ class RendererHost {
   }
 
   hasBuild(root) { return this.lastGood(root) !== null; }
+
+  /** True when DSPRE source is newer than the running build. */
+  sourceNewer(root) {
+    const dll = this.exe && path.join(path.dirname(this.exe), 'DSPRE.Avalonia.dll');
+    if (!dll || !fs.existsSync(dll)) return false;
+    const built = fs.statSync(dll).mtimeMs;
+    const newer = dir => {
+      let entries = [];
+      try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return false; }
+      return entries.some(e => e.isDirectory()
+        ? !SKIP_DIRS.has(e.name.toLowerCase()) && newer(path.join(dir, e.name))
+        : /\.(cs|csproj)$/.test(e.name) && fs.statSync(path.join(dir, e.name)).mtimeMs > built);
+    };
+    return newer(path.join(root, 'DSPRE.Avalonia')) || newer(path.join(root, 'DSPRE.Core'));
+  }
 
   /** Builds into a new folder, so a running renderer keeps its files. */
   build(root, onLine) {

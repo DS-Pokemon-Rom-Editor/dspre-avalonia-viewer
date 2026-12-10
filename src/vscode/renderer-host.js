@@ -8,7 +8,7 @@ const readline = require('readline');
 const vscode = require('vscode');
 
 const EXE = process.platform === 'win32' ? 'dspre-viewer-renderer.exe' : 'dspre-viewer-renderer';
-const KEEP_BUILDS = 2;
+const KEEP_BUILDS = 1;
 
 class RendererHost {
   /** @param {vscode.ExtensionContext} context @param {vscode.OutputChannel} log */

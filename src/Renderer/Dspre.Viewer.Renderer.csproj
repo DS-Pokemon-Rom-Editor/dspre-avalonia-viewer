@@ -30,4 +30,17 @@
     <PackageReference Include="Lib.Harmony" Version="2.4.3" />
   </ItemGroup>
 
+  <!-- Drop other platforms' runtimes, symbols and Tools programs: the renderer needs none. -->
+  <Target Name="TrimOutput" AfterTargets="Build" Condition="'$(NETCoreSdkRuntimeIdentifier)' != '' And Exists('$(OutDir)runtimes')">
+    <ItemGroup>
+      <OtherRuntimes Include="$([System.IO.Directory]::GetDirectories('$(OutDir)runtimes'))" />
+      <OtherRuntimes Remove="@(OtherRuntimes)" Condition="'%(Filename)%(Extension)' == '$(NETCoreSdkRuntimeIdentifier)'" />
+      <NativeSymbols Include="$(OutDir)runtimes\**\*.pdb" />
+      <Programs Include="$(OutDir)Tools\*" />
+      <Programs Remove="@(Programs)" Condition="'%(Extension)' != '' And '%(Extension)' != '.exe'" />
+    </ItemGroup>
+    <RemoveDir Directories="@(OtherRuntimes)" />
+    <Delete Files="@(NativeSymbols);@(Programs)" />
+  </Target>
+
 </Project>

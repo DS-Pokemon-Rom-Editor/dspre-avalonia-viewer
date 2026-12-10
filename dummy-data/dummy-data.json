@@ -950,8 +950,8 @@
       "icon": "pokemon-152.png"
     },
     {
-      "name": "Mareep",
-      "icon": "pokemon-179.png"
+      "name": "Shuckle",
+      "icon": "pokemon-213.png"
     },
     {
       "name": "Turtwig",
@@ -3466,7 +3466,7 @@
           "new": "",
           "set": {
             "Species": 8,
-            "Text": "002 Mareep"
+            "Text": "002 Shuckle"
           }
         },
         {
@@ -3631,7 +3631,7 @@
         {
           "new": "",
           "set": {
-            "Title": "Mareep",
+            "Title": "Shuckle",
             "Detail": "Intro 1"
           }
         }

@@ -3,8 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const vscode = require('vscode');
 const { RendererHost } = require('./renderer-host');
+const xaml = require('./xaml-edit');
 
-const DEFAULT_SETTINGS = { version: 'HeartGold', language: 'US', revision: null, hgEngine: false, beta: false, dark: true, size: 'view', zoom: 'fit' };
+const DEFAULT_SETTINGS = { version: 'HeartGold', language: 'US', revision: null, hgEngine: false, beta: false, dark: true, size: 'view', zoom: 'fit', mouse: 'pick' };
 const SIZES = { view: [0, 0], small: [1100, 760], laptop: [1366, 768], full: [1920, 1080] };
 const TYPING_DELAY_MS = 250;
 
@@ -41,6 +42,16 @@ class Preview {
     this.busy = false;
     this.again = false;
     this.builtAt = 0;
+    // The text drawn while a size is dragged, before it is written to the file.
+    this.dragged = null;
+    this.selected = null;
+    // Clicks, wheel turns and keys for the picture shown, sent with the next drawing.
+    this.inputs = [];
+    this.gateNotes = vscode.window.createTextEditorDecorationType({
+      after: { color: new vscode.ThemeColor('editorCodeLens.foreground'), fontStyle: 'italic', margin: '0 0 0 2em' },
+    });
+    this.notes = [];
+    context.subscriptions.push(this.gateNotes);
     host.onExit = code => this.post({ type: 'status', text: `The preview stopped (exit code ${code}). Rebuild starts it again.`, error: true });
   }
 
@@ -54,7 +65,7 @@ class Preview {
       this.panel.iconPath = new vscode.ThemeIcon('open-preview');
       this.panel.webview.html = this.html(this.panel.webview);
       this.panel.webview.onDidReceiveMessage(m => this.receive(m));
-      this.panel.onDidDispose(() => { this.panel = null; this.host.stop(); });
+      this.panel.onDidDispose(() => { this.panel = null; this.host.stop(); this.showNotes([]); });
     } else {
       this.panel.reveal(undefined, true);
     }
@@ -64,6 +75,7 @@ class Preview {
   /** Follows the XAML file in front, like VS Code's Markdown preview. */
   show(doc) {
     if (!isXaml(doc)) return;
+    if (doc !== this.doc) { this.selected = null; this.dragged = null; this.inputs = []; this.showNotes([]); }
     this.doc = doc;
     this.panel.title = path.basename(doc.fileName) + ' preview';
     this.schedule(0);
@@ -92,18 +104,24 @@ class Preview {
         this.post({ type: 'dumps', dumps: ready.dumps });
       }
       const [width, height] = SIZES[this.settings.size] || SIZES.view;
+      const input = this.inputs.splice(0);
       const reply = await this.host.render({
         path: doc.fileName,
         projectDir: path.join(root, 'DSPRE.Avalonia'),
-        xaml: doc.getText(),
+        xaml: this.dragged ?? doc.getText(),
         dumps: [this.dumpId()],
         width, height,
         dark: this.settings.dark,
         beta: this.settings.beta,
         hgEngine: this.settings.hgEngine && this.settings.version === 'HeartGold',
         dummyData: dummyDataDir(this.context),
+        input: input.length ? input : undefined,
       });
-      if (doc === this.doc) this.post({ type: 'result', reply, file: path.basename(doc.fileName) });
+      if (doc === this.doc) {
+        this.post({ type: 'result', reply, file: path.basename(doc.fileName) });
+        if (reply.renders.length) this.showNotes(this.notesFor(doc, reply.renders[0].gates || []));
+        this.sendAttributes();
+      }
       this.post({ type: 'status', text: '' });
     } catch (e) {
       this.post({ type: 'status', text: e.message, error: true });
@@ -148,12 +166,90 @@ class Preview {
       this.settings = { ...this.settings, ...m.settings };
       this.context.workspaceState.update('settings', this.settings);
       this.post({ type: 'settings', settings: this.settings });
-      this.schedule(0);
+      // Zoom and click mode don't change the drawing.
+      if (Object.keys(m.settings).some(k => k !== 'zoom' && k !== 'mouse')) this.schedule(0);
     } else if (m.type === 'reveal' && this.doc) {
       this.reveal(m.line, m.col);
     } else if (m.type === 'rebuild') {
       this.rebuild();
+    } else if (m.type === 'select') {
+      this.selected = m.line ? { line: m.line, col: m.col } : null;
+      this.sendAttributes();
+    } else if (m.type === 'drag' && this.doc) {
+      const text = this.doc.getText();
+      const edits = xaml.editsFor(text, m.line, m.col, m.changes);
+      if (edits) { this.dragged = xaml.apply(text, edits); this.schedule(0); }
+    } else if (m.type === 'change' && this.doc) {
+      this.dragged = null;
+      this.write(m.line, m.col, m.changes);
+    } else if (m.type === 'goto' && this.doc) {
+      const at = m.name && xaml.attributePosition(this.doc.getText(), m.line, m.col, m.name);
+      this.reveal(at ? at.line : m.line, at ? at.col : m.col);
+    } else if (m.type === 'input' && this.doc) {
+      this.inputs.push(...m.events);
+      this.schedule(0);
+    } else if (m.type === 'resource') {
+      this.revealResource(m.key);
     }
+  }
+
+  /** One note per line with a gated part: shown or hidden here, when DSPRE shows it, and how to show it. */
+  notesFor(doc, gates) {
+    const byLine = new Map();
+    for (const g of gates) if (g.l > 0 && g.l <= doc.lineCount && !byLine.has(g.l)) byLine.set(g.l, g);
+    return [...byLine.values()].map(g => ({
+      range: doc.lineAt(g.l - 1).range.with({ start: doc.lineAt(g.l - 1).range.end }),
+      hoverMessage: g.why ? 'DSPRE: ' + g.why : undefined,
+      renderOptions: { after: { contentText: g.shown ? `${g.name}: shown ${g.when}.` : `${g.name}: hidden here, shown ${g.when}. ${g.show || ''}`.trim() } },
+    }));
+  }
+
+  showNotes(notes) {
+    this.notes = notes;
+    for (const editor of vscode.window.visibleTextEditors) {
+      if (editor.document === this.doc) editor.setDecorations(this.gateNotes, notes);
+    }
+  }
+
+  /** Sends the selected element's attributes and grid sizes as written. */
+  sendAttributes() {
+    if (!this.doc || !this.selected) return;
+    const found = xaml.describe(this.doc.getText(), this.selected.line, this.selected.col);
+    this.post({ type: 'attributes', line: this.selected.line, col: this.selected.col, found });
+  }
+
+  /** One undoable edit of the file, touching only the changed attributes. */
+  async write(line, col, changes) {
+    const doc = this.doc;
+    const edits = xaml.editsFor(doc.getText(), line, col, changes);
+    if (!edits) {
+      this.post({ type: 'status', text: 'That element moved in the file. Click it again.', error: true });
+      return;
+    }
+    if (!edits.length) { this.schedule(0); return; }
+    const edit = new vscode.WorkspaceEdit();
+    for (const e of edits) edit.replace(doc.uri, new vscode.Range(doc.positionAt(e.start), doc.positionAt(e.end)), e.text);
+    if (!await vscode.workspace.applyEdit(edit)) this.post({ type: 'status', text: 'The file could not be changed.', error: true });
+  }
+
+  /** Opens where a resource key is defined, in any XAML file of the checkout. */
+  async revealResource(key) {
+    const root = this.doc && dspreRootFor(this.doc.fileName);
+    if (!root || !key) return;
+    const files = await vscode.workspace.findFiles(new vscode.RelativePattern(path.join(root, 'DSPRE.Avalonia'), '**/*.axaml'), '**/{bin,obj}/**');
+    const pattern = new RegExp(`x:Key="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`);
+    for (const uri of files) {
+      const text = fs.readFileSync(uri.fsPath, 'utf8');
+      const m = pattern.exec(text);
+      if (!m) continue;
+      const doc = await vscode.workspace.openTextDocument(uri);
+      const editor = await vscode.window.showTextDocument(doc, { viewColumn: vscode.ViewColumn.One });
+      const pos = doc.positionAt(m.index);
+      editor.selection = new vscode.Selection(pos, pos);
+      editor.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+      return;
+    }
+    this.post({ type: 'status', text: `No XAML file defines ${key}.`, error: true });
   }
 
   async reveal(line, col) {
@@ -183,12 +279,15 @@ class Preview {
   <label class="check"><input type="checkbox" id="beta"> Beta</label>
   <select id="theme" title="Theme"><option value="dark">Dark</option><option value="light">Light</option></select>
   <select id="size" title="Window size"><option value="view">Normal size</option><option value="small">1100 x 760</option><option value="laptop">1366 x 768</option><option value="full">1920 x 1080</option></select>
+  <select id="mouse" title="What a click in the picture does"><option value="pick">Click picks a part</option><option value="use">Click uses the view</option></select>
   <select id="zoom" title="Zoom"><option value="fit">Fit to panel</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select>
 </header>
 <div id="stale" class="notice" hidden>C# files changed since the preview was built. <button id="rebuild">Rebuild</button></div>
+<div id="closed" class="notice" hidden></div>
 <div class="line"><span id="status" class="status"></span><span id="shown" class="shown"></span></div>
+<div id="gated" class="gated" hidden></div>
 <section id="errors" class="list errors" hidden></section>
-<main id="shot" class="shot"></main>
+<div class="work"><main id="shot" class="shot"></main><aside id="sizes" class="sizes" hidden></aside></div>
 <script nonce="${nonce}" src="${media('preview.js')}"></script>
 </body></html>`;
   }
@@ -212,8 +311,10 @@ function activate(context) {
     vscode.commands.registerCommand('dspreViewer.rebuild', () => preview.rebuild()),
     vscode.workspace.onDidChangeTextDocument(e => { if (preview.doc && e.document === preview.doc) preview.schedule(); }),
     vscode.window.onDidChangeActiveTextEditor(e => { if (preview.panel && e && isXaml(e.document) && e.document !== preview.doc) preview.show(e.document); }),
+    // An editor opened again on the same file gets the notes back.
+    vscode.window.onDidChangeVisibleTextEditors(() => { if (preview.panel) preview.showNotes(preview.notes); }),
     vscode.window.onDidChangeTextEditorSelection(e => {
-      if (preview.panel && e.textEditor.document === preview.doc) preview.post({ type: 'cursor', line: e.selections[0].active.line + 1 });
+      if (preview.panel && e.textEditor.document === preview.doc) preview.post({ type: 'cursor', line: e.selections[0].active.line + 1, col: e.selections[0].active.character + 1 });
     }),
     // XAML shows as typed. Code-behind and view models need a build first.
     vscode.workspace.onDidSaveTextDocument(doc => {

@@ -20,6 +20,10 @@ namespace Dspre.Viewer.Renderer
             DumpSwitches.SetDesignMode(true);
             DspreLog.Watch();
             ProcessGuard.Install();
+            // Keep popups inside the window so drop-downs show in the capture.
+            new HarmonyLib.Harmony("dspre-viewer-popups").Patch(
+                typeof(AvaloniaHeadlessPlatform).Assembly.GetType("Avalonia.Headless.HeadlessWindowImpl", true).GetMethod("CreatePopup"),
+                prefix: new HarmonyLib.HarmonyMethod(typeof(Host).GetMethod(nameof(NoPopupWindow), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)));
             SetBeta(false);
             // With no lifetime, DSPRE skips its startup and only App.axaml's styles load.
             AppBuilder.Configure<AvaloniaApp>()
@@ -33,6 +37,12 @@ namespace Dspre.Viewer.Renderer
                 HandlerErrors.Add("DSPRE code: " + ViewRenderer.Describe(e.Exception));
                 e.Handled = true;
             };
+        }
+
+        private static bool NoPopupWindow(ref object __result)
+        {
+            __result = null;
+            return false;
         }
 
         public static System.Collections.Generic.List<string> HandlerErrors { get; } = new System.Collections.Generic.List<string>();

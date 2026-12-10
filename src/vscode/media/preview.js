@@ -466,7 +466,7 @@
       last = m.reply;
       const r = render();
       const d = r && known.find(k => k.key === r.dump);
-      const data = !r || r.error ? '' : r.dummyData ? ', dummy data' : ', design data';
+      const data = !r || r.error ? '' : r.dummyData ? ', dummy data' : r.generic ? ', generic data' : ', design data';
       $('shown').textContent = r ? `${d ? d.name : r.dump}${data}${r.ms != null ? ', ' + r.ms + ' ms' : ''}` : '';
       $('shown').title = r && r.dummyProblems && r.dummyProblems.length ? 'Problems while drawing:\n' + r.dummyProblems.join('\n') : '';
       if (r && r.note) setStatus(r.note);

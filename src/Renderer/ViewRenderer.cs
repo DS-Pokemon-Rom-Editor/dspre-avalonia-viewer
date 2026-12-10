@@ -55,6 +55,8 @@ namespace Dspre.Viewer.Renderer
         public string Error { get; set; }
         public List<Element> Elements { get; set; }
         public bool DummyData { get; set; }
+        /// <summary>No dummy-data entry, so values were filled by type.</summary>
+        public bool Generic { get; set; }
         public List<string> DummyProblems { get; set; }
         public string Note { get; set; }
         /// <summary>Why DSPRE doesn't open this editor for the chosen dump and switches.</summary>
@@ -158,6 +160,8 @@ namespace Dspre.Viewer.Renderer
                 Size size = SizeFor(window, control, width, height);
                 window.Width = size.Width;
                 window.Height = size.Height;
+                string missing = NotBuilt(xaml);
+                if (missing != null) designNote = $"{missing} is drawn without its code. Rebuild to add it.";
                 RenderResult result = new RenderResult { Note = designNote, DummyProblems = new List<string>() };
                 // A view loaded without its code-behind is a plain control. Its x:Class still names its entry.
                 string rootView = System.Text.RegularExpressions.Regex.Match(xaml, @"\sx:Class=""([^""]+)""").Groups[1].Value;
@@ -174,8 +178,24 @@ namespace Dspre.Viewer.Renderer
                 result.Closed = Availability.Closed(rootView, result.Depends);
                 if (filled) vm = dummy.Fill(rootView, vm, result.DummyProblems);
                 result.DummyData = filled;
+                if (!filled && rootView.Length > 0 && missing == null)
+                {
+                    vm = Generic.Fill(vm, xaml, dummy == null ? null : dummy.FirstIcon);
+                    result.Generic = vm != null;
+                }
                 object context = filled ? dummy.Use(rootView, vm) : vm;
-                if (context != null) control.DataContext = context;
+                try
+                {
+                    if (context != null) control.DataContext = context;
+                }
+                catch (Exception e) when (result.Generic)
+                {
+                    // Fall back to no data if generic values throw.
+                    result.DummyProblems.Add("Generic data failed, drawn without it: " + Describe(e));
+                    result.Generic = false;
+                    vm = context = null;
+                    control.DataContext = null;
+                }
                 if (filled) dummy.FillView(rootView, control, result.DummyProblems);
                 window.Show();
                 Flush();
@@ -192,6 +212,11 @@ namespace Dspre.Viewer.Renderer
                     dummy.Fill(rootView, vm, new List<string>(), make: false);
                     RaiseAllChanged(vm);
                     if (context != vm && context != null) RaiseAllChanged(context);
+                    Flush();
+                }
+                else if (result.Generic)
+                {
+                    RaiseAllChanged(vm);
                     Flush();
                 }
                 state?.Apply(window, Flush);
@@ -230,7 +255,7 @@ namespace Dspre.Viewer.Renderer
             DspreLog.Take();
             RenderResult result = new RenderResult
             {
-                Note = live.Drawn.Note, DummyData = live.Drawn.DummyData, Closed = live.Drawn.Closed, Depends = live.Drawn.Depends,
+                Note = live.Drawn.Note, DummyData = live.Drawn.DummyData, Generic = live.Drawn.Generic, Closed = live.Drawn.Closed, Depends = live.Drawn.Depends,
                 DummyProblems = new List<string>(),
             };
             if (live.Running) DumpSwitches.SetDesignMode(false);
@@ -330,15 +355,25 @@ namespace Dspre.Viewer.Renderer
             }
         }
 
+        /// <summary>The x:Class name when DSPRE's build has no such class, or null.</summary>
+        public static string NotBuilt(string xaml)
+        {
+            System.Text.RegularExpressions.Match cls = System.Text.RegularExpressions.Regex.Match(xaml ?? "", @"\sx:Class=""([^""]+)""");
+            return cls.Success && typeof(AvaloniaApp).Assembly.GetType(cls.Groups[1].Value) == null
+                ? cls.Groups[1].Value.Split('.').Last() : null;
+        }
+
         /// <summary>
         /// Turns the view into its base control, without x:Class or handlers. Null if not needed.
         /// </summary>
+
         public static string WithoutCodeBehind(string xaml, bool always = false)
         {
             System.Text.RegularExpressions.Match cls = System.Text.RegularExpressions.Regex.Match(xaml, @"\sx:Class=""([^""]+)""");
             if (!cls.Success) return null;
             Type type = typeof(AvaloniaApp).Assembly.GetType(cls.Groups[1].Value);
-            if (type == null || (!always && type.GetConstructor(Type.EmptyTypes) != null)) return null;
+            // A view added since the last build has no handlers to drop yet.
+            if (type != null && !always && type.GetConstructor(Type.EmptyTypes) != null) return null;
             // Handlers can sit in a DSPRE base view too.
             HashSet<string> handlers = new HashSet<string>();
             for (Type t = type; t != null && t.Assembly == type.Assembly; t = t.BaseType)

@@ -38,6 +38,8 @@ namespace Dspre.Viewer.Renderer
             public List<RenderResult> Renders { get; set; } = new List<RenderResult>();
             /// <summary>The renderer stops after this reply because a drawing threw.</summary>
             public bool Restart { get; set; }
+            /// <summary>The view's class name, when DSPRE's build doesn't have it yet.</summary>
+            public string NotBuilt { get; set; }
         }
 
         private static readonly JsonSerializerOptions Json = new JsonSerializerOptions
@@ -103,7 +105,7 @@ namespace Dspre.Viewer.Renderer
 
         private static Reply Handle(Request request, List<DumpSwitches.Dump> known)
         {
-            Reply reply = new Reply { Id = request.Id };
+            Reply reply = new Reply { Id = request.Id, NotBuilt = ViewRenderer.NotBuilt(request.Xaml) };
             List<string> dumps = request.Dumps ?? new List<string>();
             DumpSwitches.Dump only = dumps.Count == 1 ? known.FirstOrDefault(d => d.Key == dumps[0] || d.Id == dumps[0]) : null;
             if (only != null && request.Input?.Count > 0 && ViewRenderer.CanTakeInput(KeyOf(request, only)))
@@ -136,6 +138,16 @@ namespace Dspre.Viewer.Renderer
                 if (result == null) break;
                 result.Dump = dump.Key;
                 reply.Renders.Add(result);
+            }
+            if (reply.NotBuilt != null && reply.Renders.Count == 0 && reply.Errors.Count > 0)
+            {
+                int at = request.Xaml.IndexOf("x:Class", StringComparison.Ordinal);
+                string before = request.Xaml.Substring(0, at);
+                reply.Errors.Insert(0, new XamlError
+                {
+                    Line = before.Count(c => c == '\n') + 1, Col = at - before.LastIndexOf('\n'),
+                    Message = $"{reply.NotBuilt} isn't in the last build. Rebuild to draw it.",
+                });
             }
             return reply;
         }
@@ -190,7 +202,8 @@ namespace Dspre.Viewer.Renderer
                     string tag = r.Dump.Replace(':', '-') + (beta ? "-beta" : "") + (hgEngine ? "-hge" : "");
                     File.WriteAllBytes(Path.Combine(outDir, $"{Path.GetFileNameWithoutExtension(path)}-{tag}.png"), Convert.FromBase64String(r.Png));
                     Console.Error.WriteLine($"  {r.Dump}: {r.Ms} ms, {r.Elements.Count(e => e.V)} of {r.Elements.Count} elements shown"
-                        + (r.DummyData ? ", dummy data" : ""));
+                        + (r.DummyData ? ", dummy data" : r.Generic ? ", generic data" : ""));
+                    if (r.Note != null) Console.Error.WriteLine("    note: " + r.Note);
                     if (r.Closed != null) Console.Error.WriteLine("    closed in DSPRE: " + r.Closed);
                     if (r.Depends?.Count > 0) Console.Error.WriteLine("    opening depends on: " + string.Join(", ", r.Depends));
                     foreach (GatedPart g in r.Gates ?? new List<GatedPart>())

@@ -8,6 +8,8 @@ with or without hg-engine and beta. Dummy data fills the views, so no ROM is nee
 ## What it does
 
 - Draws the open `.axaml` file as it is typed.
+- New editors work straight away. A view with no dummy-data entry gets generic rows, text and
+  pictures. After C# changes, the preview offers a rebuild.
 - Every dump DSPRE supports: game, language and revision. Dark or light theme, and four window sizes.
 - hg-engine and beta switches. The parts of the view they show or hide are listed, and clicking one
   opens its line.

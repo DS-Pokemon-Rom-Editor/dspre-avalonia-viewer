@@ -114,6 +114,8 @@ namespace Dspre.Viewer.Renderer
 
         public bool Has(string view) => _root["views"]?[view] is JsonObject;
 
+        public Bitmap FirstIcon() => Icon("@pokemon-icon:1");
+
         public bool IsLive(string view) => _root["views"]?[view]?["live"] is JsonValue v && v.TryGetValue(out bool live) && live;
 
         /// <summary>Entries under "reads" that matched no DSPRE method or couldn't be made.</summary>

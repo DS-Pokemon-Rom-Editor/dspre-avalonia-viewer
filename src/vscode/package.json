@@ -1,0 +1,73 @@
+{
+  "name": "dspre-xaml-preview",
+  "displayName": "DSPRE XAML Preview",
+  "description": "Previews DSPRE's views for any game and language, with no ROM.",
+  "version": "0.1.0",
+  "publisher": "ds-pokemon-rom-editor",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "workspaceContains:**/DSPRE.Avalonia.csproj"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dspreViewer.open",
+        "title": "Open XAML preview",
+        "category": "DSPRE",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "dspreViewer.rebuild",
+        "title": "Rebuild XAML preview",
+        "category": "DSPRE"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "dspreViewer.open",
+          "when": "resourceExtname == .axaml",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "dspreViewer.open",
+          "when": "resourceExtname == .axaml"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DSPRE XAML Preview",
+      "properties": {
+        "dspreViewer.dspreRoot": {
+          "type": "string",
+          "default": "",
+          "description": "DSPRE checkout to preview. Empty uses the checkout the open file is in."
+        },
+        "dspreViewer.dotnetPath": {
+          "type": "string",
+          "default": "dotnet",
+          "description": "The dotnet command used to build the preview."
+        },
+        "dspreViewer.dummyDataDir": {
+          "type": "string",
+          "default": "",
+          "description": "Folder with dummy-data.json. Empty uses the one shipped with the extension."
+        }
+      }
+    }
+  }
+}

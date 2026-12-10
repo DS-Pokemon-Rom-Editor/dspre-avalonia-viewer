@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>dspre-viewer-renderer</AssemblyName>
+    <RootNamespace>Dspre.Viewer.Renderer</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- The DSPRE checkout to draw: -p:DspreRoot, else DSPRE_ROOT, else a sibling DSPRE folder. -->
+    <DspreRoot Condition="'$(DspreRoot)' == ''">$(DSPRE_ROOT)</DspreRoot>
+    <DspreRoot Condition="'$(DspreRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\DSPRE</DspreRoot>
+    <DspreRoot>$([System.IO.Path]::GetFullPath('$(DspreRoot)'))</DspreRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(DspreRoot)\DSPRE.Avalonia\DSPRE.Avalonia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same version as DSPRE's Avalonia. -->
+    <PackageReference Include="Avalonia.Headless" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Skia" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.1.0" />
+    <!-- Answers DSPRE's own ROM reads from the dummy data while a view draws. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+  </ItemGroup>
+
+</Project>

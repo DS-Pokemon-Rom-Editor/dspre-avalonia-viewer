@@ -1,0 +1,181 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Dspre.Viewer.Renderer
+{
+    /// <summary>
+    /// --serve answers the editor extensions, one JSON line per request. --once writes PNGs.
+    /// </summary>
+    internal static class Program
+    {
+        private sealed class Request
+        {
+            public long Id { get; set; }
+            public string Path { get; set; }
+            public string ProjectDir { get; set; }
+            public string Xaml { get; set; }
+            public List<string> Dumps { get; set; }
+            public double Width { get; set; }
+            public double Height { get; set; }
+            public bool Dark { get; set; } = true;
+            public bool Beta { get; set; }
+            public bool HgEngine { get; set; }
+            /// <summary>The folder holding dummy-data.json and its icons.</summary>
+            public string DummyData { get; set; }
+        }
+
+        private sealed class Reply
+        {
+            public string Type { get; set; } = "result";
+            public long Id { get; set; }
+            public List<XamlError> Errors { get; set; } = new List<XamlError>();
+            public List<RenderResult> Renders { get; set; } = new List<RenderResult>();
+            /// <summary>The renderer stops after this reply because a drawing threw.</summary>
+            public bool Restart { get; set; }
+        }
+
+        private static readonly JsonSerializerOptions Json = new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            PropertyNameCaseInsensitive = true,
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        };
+
+        [STAThread]
+        public static int Main(string[] args)
+        {
+            // Replies use stdout, everything else goes to stderr.
+            Stream stdout = Console.OpenStandardOutput();
+            Console.SetOut(Console.Error);
+            if (args.Length > 2 && args[0] == "--describe")
+                return Describe.Run(args[1], args.Skip(2));
+            try
+            {
+                Host.Start();
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine("The renderer could not start: " + e);
+                return 3;
+            }
+            return args.Contains("--once") ? Once(args, new StreamWriter(stdout, new UTF8Encoding(false)) { AutoFlush = true }) : Serve(stdout);
+        }
+
+        private static int Serve(Stream stdout)
+        {
+            List<DumpSwitches.Dump> known = DumpSwitches.Known();
+            StreamWriter writer = new StreamWriter(stdout, new UTF8Encoding(false)) { AutoFlush = true };
+            writer.WriteLine(JsonSerializer.Serialize(new
+            {
+                type = "ready",
+                dumps = known.Select(d => new { key = d.Key, id = d.Id, revision = d.Revision, version = d.Version, language = d.Language, name = d.Name }),
+                dspre = typeof(DSPRE.AvaloniaApp).Assembly.Location,
+            }, Json));
+
+            using StreamReader reader = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                if (line.Length == 0) continue;
+                Request request;
+                try
+                {
+                    request = JsonSerializer.Deserialize<Request>(line, Json);
+                }
+                catch (JsonException e)
+                {
+                    writer.WriteLine(JsonSerializer.Serialize(new { type = "error", message = "Bad request: " + e.Message }, Json));
+                    continue;
+                }
+                Reply reply = Handle(request, known);
+                reply.Restart = ViewRenderer.Tainted;
+                writer.WriteLine(JsonSerializer.Serialize(reply, Json));
+                if (reply.Restart) return 0;
+            }
+            return 0;
+        }
+
+        private static Reply Handle(Request request, List<DumpSwitches.Dump> known)
+        {
+            Reply reply = new Reply { Id = request.Id };
+            Host.SetBeta(request.Beta);
+            Host.SetDark(request.Dark);
+            DumpSwitches.SetHgEngine(request.HgEngine);
+            // A dump is "IPKE:0", game code and revision.
+            foreach (string id in request.Dumps ?? new List<string>())
+            {
+                DumpSwitches.Dump dump = known.FirstOrDefault(d => d.Key == id || d.Id == id);
+                if (dump == null)
+                {
+                    reply.Renders.Add(new RenderResult { Dump = id, Error = $"DSPRE doesn't list the dump {id}." });
+                    continue;
+                }
+                DumpSwitches.Set(dump.Id, dump.Revision);
+                RenderResult result = ViewRenderer.Render(request.Xaml ?? "", request.Path, request.ProjectDir, request.Width, request.Height, reply.Errors,
+                    request.DummyData);
+                if (result == null) break;
+                result.Dump = dump.Key;
+                reply.Renders.Add(result);
+            }
+            return reply;
+        }
+
+        private static int Once(string[] args, StreamWriter stdout)
+        {
+            string dspre = null, outDir = null;
+            List<string> dumps = new List<string> { "IPKE:0" };
+            bool beta = false, hgEngine = false;
+            string dummyData = null;
+            List<string> views = new List<string>();
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (args[i] == "--once") continue;
+                if (args[i] == "--dspre") dspre = args[++i];
+                else if (args[i] == "--out") outDir = args[++i];
+                else if (args[i] == "--dumps") dumps = args[++i].Split(',').ToList();
+                else if (args[i] == "--beta") beta = true;
+                else if (args[i] == "--hg-engine") hgEngine = true;
+                else if (args[i] == "--dummy-data") dummyData = args[++i];
+                else views.Add(args[i]);
+            }
+            if (dspre == null || outDir == null || views.Count == 0)
+            {
+                Console.Error.WriteLine("Usage: dspre-viewer-renderer --once --dspre <checkout> --out <folder> [--dumps IPKE:0,CPUE:1] [--beta] [--hg-engine] <view.axaml> [more views]");
+                return 2;
+            }
+            Directory.CreateDirectory(outDir);
+            string project = Path.Combine(dspre, "DSPRE.Avalonia");
+            List<DumpSwitches.Dump> known = DumpSwitches.Known();
+            int failures = 0;
+            foreach (string view in views)
+            {
+                string path = Path.GetFullPath(Path.Combine(project, "Avalonia", view));
+                Reply reply = Handle(new Request { Path = path, ProjectDir = project, Xaml = File.ReadAllText(path), Dumps = dumps, Beta = beta, HgEngine = hgEngine, DummyData = dummyData }, known);
+                Console.Error.WriteLine($"== {view}");
+                foreach (XamlError e in reply.Errors) { failures++; Console.Error.WriteLine($"  XAML line {e.Line}:{e.Col}: {e.Message}"); }
+                foreach (RenderResult r in reply.Renders)
+                {
+                    if (r.Error != null)
+                    {
+                        failures++;
+                        Console.Error.WriteLine($"  {r.Dump}: {r.Error}");
+                        foreach (string problem in r.DummyProblems ?? new List<string>()) Console.Error.WriteLine("    dummy data: " + problem);
+                        continue;
+                    }
+                    string tag = r.Dump.Replace(':', '-') + (beta ? "-beta" : "") + (hgEngine ? "-hge" : "");
+                    File.WriteAllBytes(Path.Combine(outDir, $"{Path.GetFileNameWithoutExtension(path)}-{tag}.png"), Convert.FromBase64String(r.Png));
+                    Console.Error.WriteLine($"  {r.Dump}: {r.Ms} ms, {r.Elements.Count(e => e.V)} of {r.Elements.Count} elements shown"
+                        + (r.DummyData ? ", dummy data" : ""));
+                    foreach (string problem in r.DummyProblems ?? new List<string>()) Console.Error.WriteLine("    dummy data: " + problem);
+                    foreach (Element e in r.Elements.Where(e => e.V)) stdout.WriteLine($"{view}\t{tag}\t{e.L}:{e.C}\t{e.T}");
+                }
+            }
+            return failures == 0 ? 0 : 1;
+        }
+    }
+}

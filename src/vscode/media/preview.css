@@ -1,0 +1,31 @@
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; padding: 0 12px 16px; color: var(--vscode-foreground); background: var(--vscode-editor-background); font: var(--vscode-font-size) var(--vscode-font-family); }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 0; background: var(--vscode-editor-background); border-bottom: 1px solid var(--vscode-panel-border); }
+select, button { font: inherit; color: var(--vscode-dropdown-foreground); background: var(--vscode-dropdown-background); border: 1px solid var(--vscode-dropdown-border); border-radius: 2px; padding: 2px 4px; }
+button { cursor: pointer; }
+.check { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.line { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; min-height: 1.4em; }
+.shown { color: var(--vscode-descriptionForeground); white-space: nowrap; }
+.status {  color: var(--vscode-descriptionForeground); white-space: pre-wrap; }
+.status.error { color: var(--vscode-errorForeground); }
+.status.busy::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--vscode-progressBar-background); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .status.busy::before { animation: none; } }
+.notice { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--vscode-editorWarning-foreground); background: var(--vscode-inputValidation-warningBackground); }
+.shot { margin-top: 4px; }
+.frame { position: relative; overflow: auto; }
+.frame .stage { position: relative; }
+.frame img { display: block; image-rendering: auto; }
+.box { position: absolute; pointer-events: none; }
+.box.sel { outline: 2px solid var(--vscode-focusBorder); }
+.box.hover { outline: 1px dashed var(--vscode-editorLink-activeForeground); }
+.failed { padding: 12px; color: var(--vscode-errorForeground); white-space: pre-wrap; }
+.tip { position: fixed; z-index: 3; pointer-events: none; padding: 2px 6px; border-radius: 2px; background: var(--vscode-editorHoverWidget-background); border: 1px solid var(--vscode-editorHoverWidget-border); white-space: nowrap; }
+.list { margin: 12px 0; }
+.list h2 { font-size: 13px; margin: 0 0 4px; }
+.list ul { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 3px 6px; cursor: pointer; border-radius: 2px; }
+.list li:hover { background: var(--vscode-list-hoverBackground); }
+.list li b { font-weight: 600; }
+.list li span { color: var(--vscode-descriptionForeground); }
+.errors li { color: var(--vscode-errorForeground); }

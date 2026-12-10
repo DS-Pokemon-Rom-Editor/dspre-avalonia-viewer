@@ -1,0 +1,5809 @@
+{
+  "reads": {
+    "DSPRE.RomInfo.GetPokemonNames": "@pokemon",
+    "DSPRE.RomInfo.GetPokemonNamesOrEmpty": "@pokemon",
+    "DSPRE.RomInfo.GetItemNames": "@items",
+    "DSPRE.RomInfo.GetAttackNames": "@moves",
+    "DSPRE.RomInfo.GetTrainerClassNames": "@trainerClasses",
+    "DSPRE.RomInfo.GetSimpleTrainerNames": "@trainers",
+    "DSPRE.RomInfo.GetAbilityNames": "@abilities",
+    "DSPRE.RomInfo.GetTypeNames": "@types",
+    "DSPRE.RomInfo.GetLocationNames": "@locations",
+    "DSPRE.ROMFiles.TradeData.GetTradeCount": 3,
+    "DSPRE.DSUtils.TryUnpackNarcs": null,
+    "DSPRE.ROMFiles.FriendshipTable.Load": {
+      "new": "",
+      "args": [
+        [5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2, 5, 3, 2]
+      ]
+    },
+    "DSPRE.ROMFiles.WildHeldItemOdds.Load": {
+      "new": "",
+      "args": [
+        [50, 0, 95, 0, 20, 0, 80, 0]
+      ]
+    },
+    "DSPRE.ROMFiles.IncenseBreedingTable.Load": {
+      "new": "",
+      "args": [
+        [1, 0, 7, 0, 2, 0, 4, 0, 6, 0, 5, 0, 7, 0, 9, 0, 3, 0, 5, 0, 8, 0, 6, 0, 8, 0, 3, 0, 9, 0, 2, 0, 4, 0, 1, 0, 3, 0, 5, 0, 4, 0, 6, 0, 2, 0, 7, 0, 9, 0, 1, 0, 10, 0]
+      ]
+    },
+    "DSPRE.ROMFiles.GrowthTable.Load": {
+      "new": "",
+      "set": {
+        "<Totals>k__BackingField": [
+          [0, 0, 7, 26, 63, 124, 215, 342, 511, 728, 999, 1330, 1727, 2196, 2743, 3374, 4095, 4912, 5831, 6858, 7999, 9260, 10647, 12166, 13823, 15624, 17575, 19682, 21951, 24388, 26999, 29790, 32767, 35936, 39303, 42874, 46655, 50652, 54871, 59318, 63999, 68920, 74087, 79506, 85183, 91124, 97335, 103822, 110591, 117648, 124999, 132650, 140607, 148876, 157463, 166374, 175615, 185192, 195111, 205378, 215999, 226980, 238327, 250046, 262143, 274624, 287495, 300762, 314431, 328508, 342999, 357910, 373247, 389016, 405223, 421874, 438975, 456532, 474551, 493038, 511999, 531440, 551367, 571786, 592703, 614124, 636055, 658502, 681471, 704968, 728999, 753570, 778687, 804356, 830583, 857374, 884735, 912672, 941191, 970298, 999999],
+          [0, 0, 8, 32, 78, 155, 268, 427, 638, 910, 1248, 1662, 2158, 2745, 3428, 4217, 5118, 6140, 7288, 8572, 9998, 11575, 13308, 15207, 17278, 19530, 21968, 24602, 27438, 30485, 33748, 37237, 40958, 44920, 49128, 53592, 58318, 63315, 68588, 74147, 79998, 86150, 92608, 99382, 106478, 113905, 121668, 129777, 138238, 147060, 156248, 165812, 175758, 186095, 196828, 207967, 219518, 231490, 243888, 256722, 269998, 283725, 297908, 312557, 327678, 343280, 359368, 375952, 393038, 410635, 428748, 447387, 466558, 486270, 506528, 527342, 548718, 570665, 593188, 616297, 639998, 664300, 689208, 714732, 740878, 767655, 795068, 823127, 851838, 881210, 911248, 941962, 973358, 1005445, 1038228, 1071717, 1105918, 1140840, 1176488, 1212872, 1249998],
+          [0, 0, 5, 19, 47, 93, 161, 256, 383, 546, 749, 997, 1295, 1647, 2057, 2530, 3071, 3684, 4373, 5143, 5999, 6945, 7985, 9124, 10367, 11718, 13181, 14761, 16463, 18291, 20249, 22342, 24575, 26952, 29477, 32155, 34991, 37989, 41153, 44488, 47999, 51690, 55565, 59629, 63887, 68343, 73001, 77866, 82943, 88236, 93749, 99487, 105455, 111657, 118097, 124780, 131711, 138894, 146333, 154033, 161999, 170235, 178745, 187534, 196607, 205968, 215621, 225571, 235823, 246381, 257249, 268432, 279935, 291762, 303917, 316405, 329231, 342399, 355913, 369778, 383999, 398580, 413525, 428839, 444527, 460593, 477041, 493876, 511103, 528726, 546749, 565177, 584015, 603267, 622937, 643030, 663551, 684504, 705893, 727723, 749999],
+          [0, 0, 10, 39, 94, 186, 322, 513, 766, 1092, 1498, 1995, 2590, 3294, 4114, 5061, 6142, 7368, 8746, 10287, 11998, 13890, 15970, 18249, 20734, 23436, 26362, 29523, 32926, 36582, 40498, 44685, 49150, 53904, 58954, 64311, 69982, 75978, 82306, 88977, 95998, 103380, 111130, 119259, 127774, 136686, 146002, 155733, 165886, 176472, 187498, 198975, 210910, 223314, 236194, 249561, 263422, 277788, 292666, 308067, 323998, 340470, 357490, 375069, 393214, 411936, 431242, 451143, 471646, 492762, 514498, 536865, 559870, 583524, 607834, 632811, 658462, 684798, 711826, 739557, 767998, 797160, 827050, 857679, 889054, 921186, 954082, 987753, 1022206, 1057452, 1093498, 1130355, 1168030, 1206534, 1245874, 1286061, 1327102, 1369008, 1411786, 1455447, 1499998],
+          [0, 0, 7, 26, 63, 124, 215, 342, 511, 728, 999, 1330, 1727, 2196, 2743, 3374, 4095, 4912, 5831, 6858, 7999, 9260, 10647, 12166, 13823, 15624, 17575, 19682, 21951, 24388, 26999, 29790, 32767, 35936, 39303, 42874, 46655, 50652, 54871, 59318, 63999, 68920, 74087, 79506, 85183, 91124, 97335, 103822, 110591, 117648, 124999, 132650, 140607, 148876, 157463, 166374, 175615, 185192, 195111, 205378, 215999, 226980, 238327, 250046, 262143, 274624, 287495, 300762, 314431, 328508, 342999, 357910, 373247, 389016, 405223, 421874, 438975, 456532, 474551, 493038, 511999, 531440, 551367, 571786, 592703, 614124, 636055, 658502, 681471, 704968, 728999, 753570, 778687, 804356, 830583, 857374, 884735, 912672, 941191, 970298, 999999],
+          [0, 0, 8, 32, 78, 155, 268, 427, 638, 910, 1248, 1662, 2158, 2745, 3428, 4217, 5118, 6140, 7288, 8572, 9998, 11575, 13308, 15207, 17278, 19530, 21968, 24602, 27438, 30485, 33748, 37237, 40958, 44920, 49128, 53592, 58318, 63315, 68588, 74147, 79998, 86150, 92608, 99382, 106478, 113905, 121668, 129777, 138238, 147060, 156248, 165812, 175758, 186095, 196828, 207967, 219518, 231490, 243888, 256722, 269998, 283725, 297908, 312557, 327678, 343280, 359368, 375952, 393038, 410635, 428748, 447387, 466558, 486270, 506528, 527342, 548718, 570665, 593188, 616297, 639998, 664300, 689208, 714732, 740878, 767655, 795068, 823127, 851838, 881210, 911248, 941962, 973358, 1005445, 1038228, 1071717, 1105918, 1140840, 1176488, 1212872, 1249998],
+          [0, 0, 5, 19, 47, 93, 161, 256, 383, 546, 749, 997, 1295, 1647, 2057, 2530, 3071, 3684, 4373, 5143, 5999, 6945, 7985, 9124, 10367, 11718, 13181, 14761, 16463, 18291, 20249, 22342, 24575, 26952, 29477, 32155, 34991, 37989, 41153, 44488, 47999, 51690, 55565, 59629, 63887, 68343, 73001, 77866, 82943, 88236, 93749, 99487, 105455, 111657, 118097, 124780, 131711, 138894, 146333, 154033, 161999, 170235, 178745, 187534, 196607, 205968, 215621, 225571, 235823, 246381, 257249, 268432, 279935, 291762, 303917, 316405, 329231, 342399, 355913, 369778, 383999, 398580, 413525, 428839, 444527, 460593, 477041, 493876, 511103, 528726, 546749, 565177, 584015, 603267, 622937, 643030, 663551, 684504, 705893, 727723, 749999],
+          [0, 0, 7, 26, 63, 124, 215, 342, 511, 728, 999, 1330, 1727, 2196, 2743, 3374, 4095, 4912, 5831, 6858, 7999, 9260, 10647, 12166, 13823, 15624, 17575, 19682, 21951, 24388, 26999, 29790, 32767, 35936, 39303, 42874, 46655, 50652, 54871, 59318, 63999, 68920, 74087, 79506, 85183, 91124, 97335, 103822, 110591, 117648, 124999, 132650, 140607, 148876, 157463, 166374, 175615, 185192, 195111, 205378, 215999, 226980, 238327, 250046, 262143, 274624, 287495, 300762, 314431, 328508, 342999, 357910, 373247, 389016, 405223, 421874, 438975, 456532, 474551, 493038, 511999, 531440, 551367, 571786, 592703, 614124, 636055, 658502, 681471, 704968, 728999, 753570, 778687, 804356, 830583, 857374, 884735, 912672, 941191, 970298, 999999]
+        ]
+      }
+    },
+    "DSPRE.ROMFiles.TypeChart.Load": {
+      "new": "",
+      "set": {
+        "Capacity": 120,
+        "Matchups": [
+          {
+            "new": "",
+            "set": {
+              "Attacker": 0,
+              "Defender": 1,
+              "Tenths": 20
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Attacker": 0,
+              "Defender": 2,
+              "Tenths": 5
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Attacker": 1,
+              "Defender": 3,
+              "Tenths": 20
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Attacker": 2,
+              "Defender": 4,
+              "Tenths": 0
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Attacker": 3,
+              "Defender": 0,
+              "Tenths": 5
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Attacker": 4,
+              "Defender": 4,
+              "Tenths": 20
+            }
+          }
+        ]
+      }
+    },
+    "DSPRE.ROMFiles.EncounterSlotOdds.Load": {
+      "new": "",
+      "set": {
+        "Methods": [
+          {
+            "new": "",
+            "args": [
+              {
+                "new": "",
+                "args": [
+                  "Walking",
+                  0,
+                  12,
+                  [],
+                  0
+                ]
+              },
+              [20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1]
+            ]
+          },
+          {
+            "new": "",
+            "args": [
+              {
+                "new": "",
+                "args": [
+                  "Surfing",
+                  0,
+                  5,
+                  [],
+                  0
+                ]
+              },
+              [60, 30, 5, 4, 1]
+            ]
+          },
+          {
+            "new": "",
+            "args": [
+              {
+                "new": "",
+                "args": [
+                  "Old Rod",
+                  0,
+                  5,
+                  [],
+                  0
+                ]
+              },
+              [60, 30, 5, 4, 1]
+            ]
+          },
+          {
+            "new": "",
+            "args": [
+              {
+                "new": "",
+                "args": [
+                  "Rock Smash",
+                  0,
+                  2,
+                  [],
+                  0
+                ]
+              },
+              [90, 10]
+            ]
+          }
+        ]
+      }
+    },
+    "DSPRE.ROMFiles.SpeciesSlotArchive.ReadMembers": [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0],
+    "DSPRE.Filesystem.GetSafariZoneCount": 2,
+    "DSPRE.Filesystem.GetSafariZonePath": {
+      "file": [2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 10, 0, 2, 0, 12, 0, 3, 0, 14, 0, 4, 0, 16, 0, 5, 0, 18, 0, 6, 0, 20, 0, 7, 0, 22, 0, 8, 0, 24, 0, 9, 0, 26, 0, 10, 0, 28, 0, 2, 0, 10, 0, 3, 0, 12, 0, 4, 0, 14, 0, 5, 0, 16, 0, 6, 0, 18, 0, 7, 0, 20, 0, 8, 0, 22, 0, 9, 0, 24, 0, 10, 0, 26, 0, 1, 0, 28, 0, 3, 0, 10, 0, 4, 0, 12, 0, 5, 0, 14, 0, 6, 0, 16, 0, 7, 0, 18, 0, 8, 0, 20, 0, 9, 0, 22, 0, 10, 0, 24, 0, 1, 0, 26, 0, 2, 0, 28, 0, 6, 0, 20, 0, 7, 0, 20, 0, 7, 0, 20, 0, 8, 0, 20, 0, 8, 0, 20, 0, 9, 0, 20, 0, 1, 2, 0, 0, 2, 2, 0, 0, 4, 0, 10, 0, 5, 0, 12, 0, 6, 0, 14, 0, 7, 0, 16, 0, 8, 0, 18, 0, 9, 0, 20, 0, 10, 0, 22, 0, 1, 0, 24, 0, 2, 0, 26, 0, 3, 0, 28, 0, 5, 0, 10, 0, 6, 0, 12, 0, 7, 0, 14, 0, 8, 0, 16, 0, 9, 0, 18, 0, 10, 0, 20, 0, 1, 0, 22, 0, 2, 0, 24, 0, 3, 0, 26, 0, 4, 0, 28, 0, 6, 0, 10, 0, 7, 0, 12, 0, 8, 0, 14, 0, 9, 0, 16, 0, 10, 0, 18, 0, 1, 0, 20, 0, 2, 0, 22, 0, 3, 0, 24, 0, 4, 0, 26, 0, 5, 0, 28, 0, 7, 0, 10, 0, 8, 0, 12, 0, 9, 0, 14, 0, 10, 0, 16, 0, 1, 0, 18, 0, 2, 0, 20, 0, 3, 0, 22, 0, 4, 0, 24, 0, 5, 0, 26, 0, 6, 0, 28, 0, 8, 0, 10, 0, 9, 0, 12, 0, 10, 0, 14, 0, 1, 0, 16, 0, 2, 0, 18, 0, 3, 0, 20, 0, 4, 0, 22, 0, 5, 0, 24, 0, 6, 0, 26, 0, 7, 0, 28, 0, 9, 0, 10, 0, 10, 0, 12, 0, 1, 0, 14, 0, 2, 0, 16, 0, 3, 0, 18, 0, 4, 0, 20, 0, 5, 0, 22, 0, 6, 0, 24, 0, 7, 0, 26, 0, 8, 0, 28, 0, 8, 0, 20, 0, 9, 0, 20, 0, 10, 0, 20, 0, 1, 2, 0, 0, 10, 0, 10, 0, 1, 0, 12, 0, 2, 0, 14, 0, 3, 0, 16, 0, 4, 0, 18, 0, 5, 0, 20, 0, 6, 0, 22, 0, 7, 0, 24, 0, 8, 0, 26, 0, 9, 0, 28, 0, 1, 0, 10, 0, 2, 0, 12, 0, 3, 0, 14, 0, 4, 0, 16, 0, 5, 0, 18, 0, 6, 0, 20, 0, 7, 0, 22, 0, 8, 0, 24, 0, 9, 0, 26, 0, 10, 0, 28, 0, 2, 0, 10, 0, 3, 0, 12, 0, 4, 0, 14, 0, 5, 0, 16, 0, 6, 0, 18, 0, 7, 0, 20, 0, 8, 0, 22, 0, 9, 0, 24, 0, 10, 0, 26, 0, 1, 0, 28, 0, 3, 0, 10, 0, 4, 0, 12, 0, 5, 0, 14, 0, 6, 0, 16, 0, 7, 0, 18, 0, 8, 0, 20, 0, 9, 0, 22, 0, 10, 0, 24, 0, 1, 0, 26, 0, 2, 0, 28, 0, 4, 0, 10, 0, 5, 0, 12, 0, 6, 0, 14, 0, 7, 0, 16, 0, 8, 0, 18, 0, 9, 0, 20, 0, 10, 0, 22, 0, 1, 0, 24, 0, 2, 0, 26, 0, 3, 0, 28, 0, 5, 0, 10, 0, 6, 0, 12, 0, 7, 0, 14, 0, 8, 0, 16, 0, 9, 0, 18, 0, 10, 0, 20, 0, 1, 0, 22, 0, 2, 0, 24, 0, 3, 0, 26, 0, 4, 0, 28, 0]
+    },
+    "DSPRE.HeaderLabels.Friendly": "@maps",
+    "DSPRE.ROMFiles.SwarmTable.WhyNot": null,
+    "DSPRE.ROMFiles.SwarmTable.Load": {
+      "new": "",
+      "args": [
+        null
+      ],
+      "set": {
+        "Capacity": 8,
+        "Rows": [
+          {
+            "new": "",
+            "set": {
+              "Header": 1,
+              "Method": 0
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Header": 2,
+              "Method": 1
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Header": 3,
+              "Method": 2
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Header": 4,
+              "Method": 0
+            }
+          }
+        ]
+      }
+    },
+    "DSPRE.Avalonia.ViewModels.Pokemon.SwarmsViewModel.EncounterFileOf": 3,
+    "DSPRE.Avalonia.ViewModels.Pokemon.SwarmsViewModel.SpeciesFor": {
+      "new": "",
+      "args": [
+        "Pikachu (file 3)",
+        [4],
+        true
+      ]
+    },
+    "DSPRE.ROMFiles.RoamerData.TryLoad": {
+      "returns": true,
+      "out": {
+        "error": null,
+        "data": {
+          "new": "",
+          "set": {
+            "Slots": [
+              {
+                "new": "",
+                "set": {
+                  "Species": 6,
+                  "Level": 40
+                }
+              },
+              {
+                "new": "",
+                "set": {
+                  "Species": 10,
+                  "Level": 40
+                }
+              },
+              {
+                "new": "",
+                "set": {
+                  "Species": 8,
+                  "Level": 35
+                }
+              }
+            ],
+            "Routes": [0, 1, 2, 3, 4],
+            "Adjacency": [
+              [1, 2],
+              [0, 3],
+              [0, 4],
+              [1],
+              [2]
+            ],
+            "AdjacencyMax": 4
+          }
+        }
+      }
+    },
+    "DSPRE.Avalonia.ViewModels.Trainers.TrainerPartyMonViewModel.GenderRatio": 127,
+    "DSPRE.Avalonia.ViewModels.Pokemon.TradeEditorViewModel.GetTextBankIndex": 1,
+    "DSPRE.ROMFiles.HatchResultTable.Read": 0,
+    "DSPRE.ROMFiles.HatchResultTable.Write": null,
+    "DSPRE.ROMFiles.MoveTutorData.WhyNot": null,
+    "DSPRE.ROMFiles.MoveTutorData.Load": {
+      "new": "",
+      "args": [
+        false
+      ],
+      "calls": [
+        [
+          "Restore",
+          [1, 0, 2, 0, 2, 0, 3, 1, 3, 0, 4, 2, 4, 0, 5, 0, 5, 0, 2, 1, 6, 0, 3, 2, 7, 0, 4, 0, 8, 0, 5, 1, 9, 0, 2, 2, 10, 0, 3, 0, 1, 0, 4, 1, 2, 0, 5, 2, 3, 0, 2, 0, 4, 0, 3, 1, 5, 0, 4, 2, 6, 0, 5, 0, 7, 0, 2, 1, 8, 0, 3, 2, 9, 0, 4, 0, 10, 0, 5, 1, 1, 0, 2, 2, 2, 0, 3, 0, 3, 0, 4, 1, 4, 0, 5, 2, 5, 0, 2, 0, 6, 0, 3, 1, 7, 0, 4, 2, 8, 0, 5, 0, 9, 0, 2, 1, 10, 0, 3, 2, 1, 0, 4, 0, 2, 0, 5, 1, 3, 0, 2, 2, 4, 0, 3, 0, 5, 0, 4, 1, 6, 0, 5, 2, 7, 0, 2, 0, 8, 0, 3, 1, 9, 0, 4, 2, 10, 0, 5, 0, 1, 0, 2, 1, 2, 0, 3, 2, 3, 0, 4, 0, 4, 0, 5, 1, 5, 0, 2, 2, 6, 0, 3, 0, 7, 0, 4, 1, 8, 0, 5, 2, 9, 0, 2, 0, 10, 0, 3, 1, 1, 0, 4, 2, 2, 0, 5, 0],
+          [11, 0, 0, 0, 0, 0, 0, 0, 22, 7, 0, 0, 0, 0, 0, 0, 44, 14, 0, 0, 0, 0, 0, 0, 88, 21, 0, 0, 0, 0, 0, 0, 11, 28, 0, 0, 0, 0, 0, 0, 22, 35, 0, 0, 0, 0, 0, 0, 44, 42, 0, 0, 0, 0, 0, 0, 88, 49, 0, 0, 0, 0, 0, 0, 11, 56, 0, 0, 0, 0, 0, 0, 22, 63, 0, 0, 0, 0, 0, 0]
+        ]
+      ]
+    },
+    "DSPRE.TMEditor.ReadMachineMoves": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "DSPRE.TMEditor.ReadMachinePalettes": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4],
+    "DSPRE.RomInfo.GetPokemonNamesWithForms": "@pokemon",
+    "DSPRE.Avalonia.ViewModels.Pokemon.MoveDataEditorViewModel.ListedMoves": [
+      {
+        "new": "",
+        "args": [
+          6,
+          "Body Slam"
+        ]
+      },
+      {
+        "new": "",
+        "args": [
+          8,
+          "Thunder Wave"
+        ]
+      },
+      {
+        "new": "",
+        "args": [
+          10,
+          "Aura Sphere"
+        ]
+      }
+    ],
+    "DSPRE.RomInfo.FollowerTalkTextArchive": 265,
+    "DSPRE.ROMFiles.BerryData.LoadAll": [
+      {
+        "new": "",
+        "args": [
+          [35, 0, 2, 3, 3, 10, 10, 0, 0, 0, 0, 25]
+        ]
+      },
+      {
+        "new": "",
+        "args": [
+          [50, 0, 1, 3, 3, 10, 0, 10, 0, 0, 0, 25]
+        ]
+      },
+      {
+        "new": "",
+        "args": [
+          [28, 0, 3, 3, 3, 10, 0, 0, 10, 0, 0, 25]
+        ]
+      },
+      {
+        "new": "",
+        "args": [
+          [32, 0, 4, 3, 3, 10, 0, 0, 0, 10, 0, 25]
+        ]
+      },
+      {
+        "new": "",
+        "args": [
+          [56, 0, 2, 3, 3, 10, 0, 0, 0, 0, 10, 25]
+        ]
+      }
+    ],
+    "DSPRE.ROMFiles.BpShopData.Load": {
+      "new": "",
+      "args": [
+        {
+          "new": "",
+          "args": [-1, 0, 0, 0, 0]
+        }
+      ],
+      "set": {
+        "Left": [
+          {
+            "new": "",
+            "set": {
+              "Item": 4,
+              "Price": 1
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Item": 7,
+              "Price": 48
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Item": 8,
+              "Price": 48
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Item": 9,
+              "Price": 48
+            }
+          }
+        ],
+        "Right": [
+          {
+            "new": "",
+            "set": {
+              "Item": 10,
+              "Price": 32
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Item": 6,
+              "Price": 16
+            }
+          }
+        ]
+      }
+    },
+    "DSPRE.Avalonia.Data.MiningArt.Unpack": null,
+    "DSPRE.Avalonia.Data.MiningArt.MemberCount": 0,
+    "DSPRE.ROMFiles.MiningTable.Load": {
+      "new": "",
+      "set": {
+        "Rows": [
+          {
+            "new": "",
+            "set": {
+              "Index": 0,
+              "MiningId": 11,
+              "BagItem": 4,
+              "Weights": [10, 20, 30, 40],
+              "Width": 4,
+              "Height": 4,
+              "Raw": [0, 0, 0, 0, 10, 0, 20, 0, 30, 0, 40, 0, 4, 4, 11, 0, 0, 0, 0, 0],
+              "Shape": [120, 120, 120, 120]
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Index": 1,
+              "MiningId": 12,
+              "BagItem": 7,
+              "Weights": [10, 20, 30, 40],
+              "Width": 4,
+              "Height": 2,
+              "Raw": [0, 0, 0, 0, 10, 0, 20, 0, 30, 0, 40, 0, 4, 2, 12, 0, 0, 0, 0, 0],
+              "Shape": [120, 120]
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Index": 2,
+              "MiningId": 13,
+              "BagItem": 9,
+              "Weights": [10, 20, 30, 40],
+              "Width": 6,
+              "Height": 4,
+              "Raw": [0, 0, 0, 0, 10, 0, 20, 0, 30, 0, 40, 0, 6, 4, 13, 0, 0, 0, 0, 0],
+              "Shape": [120, 46, 120, 120, 120, 120]
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Index": 3,
+              "MiningId": 60,
+              "BagItem": 0,
+              "Weights": [10, 20, 30, 40],
+              "Width": 4,
+              "Height": 4,
+              "Raw": [0, 0, 0, 0, 10, 0, 20, 0, 30, 0, 40, 0, 4, 4, 60, 0, 0, 0, 0, 0],
+              "Shape": [120, 120, 46, 120]
+            }
+          }
+        ]
+      }
+    },
+    "DSPRE.OverlayUtils.IsCompressed": false,
+    "DSPRE.OverlayUtils.Decompress": null,
+    "DSPRE.ARM9.DecompressIfMarked": null,
+    "DSPRE.RomInfo.GetHeaderCount": 5,
+    "DSPRE.ROMFiles.PickupTable.Read": {
+      "new": "",
+      "set": {
+        "Common": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8],
+        "Rare": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 10],
+        "Divisor": 10,
+        "Weights": [30, 40, 50, 60, 70, 80, 90, 94, 98]
+      }
+    },
+    "DSPRE.ROMFiles.HiddenItemTable.Placements": {
+      "new": ""
+    },
+    "DSPRE.ROMFiles.HiddenItemTable.Count": 4,
+    "DSPRE.ROMFiles.HiddenItemTable.Read": [
+      {
+        "new": "",
+        "set": {
+          "Item": 2,
+          "Quantity": 1,
+          "Script": 8000
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Item": 5,
+          "Quantity": 3,
+          "Script": 8001
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Item": 4,
+          "Quantity": 1,
+          "Script": 8002
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Item": 8,
+          "Quantity": 1,
+          "Script": 8003
+        }
+      }
+    ],
+    "DSPRE.ROMFiles.RockSmashItemSlots.Read": [5, 5, 6, 6, 1, 2, 9, 10],
+    "DSPRE.PokegearRematchTable.ReadAll": {
+      "returns": [
+        {
+          "new": "",
+          "set": {
+            "Ids": [2, 3, 4, 5, 0, 0]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Ids": [3, 4, 5, 0, 0, 0]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Ids": [4, 5, 1, 2, 0, 0]
+          }
+        }
+      ],
+      "out": {
+        "error": null,
+        "location": {
+          "new": "",
+          "set": {
+            "OverlayNumber": 1,
+            "Path": "overlay_0001.bin",
+            "Offset": 4096
+          }
+        }
+      }
+    },
+    "DSPRE.VsSeekerRematchTable.ReadAll": {
+      "returns": [
+        {
+          "new": "",
+          "set": {
+            "Ids": [2, 3, 4, 5, 0, 0]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Ids": [3, 4, 5, 0, 0, 0]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Ids": [4, 5, 1, 2, 0, 0]
+          }
+        }
+      ],
+      "out": {
+        "error": null,
+        "location": {
+          "new": "",
+          "set": {
+            "OverlayNumber": 1,
+            "Path": "overlay_0001.bin",
+            "Offset": 4096
+          }
+        }
+      }
+    },
+    "DSPRE.PokegearPhoneBook.FilePath": {
+      "file": [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 3, 1, 0, 2, 0, 5, 0, 0, 0, 0, 2, 1, 0, 2, 2, 2, 0, 2, 1, 0, 4, 2, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 3, 3, 0]
+    },
+    "DSPRE.TrainerNames.GetAll": "@trainerList",
+    "DSPRE.ROMFiles.TrainerClassMetadataStore.DetectCurrentRom": {
+      "returns": "Stock",
+      "out": {
+        "detail": null
+      }
+    },
+    "DSPRE.ROMFiles.EncounterMusicTable.Read": {
+      "new": "",
+      "args": [
+        {
+          "new": "",
+          "set": {
+            "Path": "arm9.bin",
+            "Start": 4096,
+            "Repointed": false
+          }
+        },
+        [
+          {
+            "new": "",
+            "set": {
+              "Offset": 4096,
+              "Class": 0,
+              "Music": 1100
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Offset": 4102,
+              "Class": 1,
+              "Music": 1101
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Offset": 4108,
+              "Class": 2,
+              "Music": 1102
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Offset": 4114,
+              "Class": 3,
+              "Music": 1103
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Offset": 4120,
+              "Class": 4,
+              "Music": 1104
+            }
+          }
+        ]
+      ]
+    },
+    "DSPRE.ROMFiles.BattleTowerTrainerFile.IsAvailable": true,
+    "DSPRE.ROMFiles.BattleTowerPokemonSetFile.IsAvailable": true,
+    "DSPRE.RomInfo.BattleTowerTrainerNamesMessageNumber": 901,
+    "DSPRE.RomInfo.BattleTowerTrainerMessagesNumber": 902,
+    "DSPRE.RomInfo.SetMonIconsPalTableAddress": null,
+    "DSPRE.OverlayUtils.GetPath": "no-overlay.bin",
+    "DSPRE.ROMFiles.ClassIntroPatch.ReadRows": null,
+    "DSPRE.Avalonia.TrainerClassSpriteRenderer.Load": null,
+    "DSPRE.Avalonia.TrainerClassSpriteRenderer.HasSprite": false,
+    "DSPRE.OverlayUtils+OverlayTable.IsDefaultCompressed": false,
+    "DSPRE.TrainerClassTableExpansion.TryReadPrizeMul": {
+      "returns": true,
+      "out": {
+        "multiplier": 12,
+        "error": null
+      }
+    },
+    "DSPRE.TrainerClassTableExpansion.TryReadGender": {
+      "returns": true,
+      "out": {
+        "gender": 1,
+        "error": null
+      }
+    },
+    "DSPRE.ROMFiles.TextArchive.BuildRequiredBins": {
+      "returns": true,
+      "out": {
+        "error": null
+      }
+    },
+    "DSPRE.TextConverter.FolderToJSON": true,
+    "DSPRE.TextConverter.FolderToBin": true,
+    "DSPRE.HgEngine.HgEngineProject.RepoRootWindows": "D:\\projects\\hg-engine",
+    "DSPRE.HgEngine.HgEngineConfig.TryRead": {
+      "returns": true,
+      "out": {
+        "error": null,
+        "settings": [
+          {
+            "new": "",
+            "set": {
+              "Name": "FAIRY_TYPE_IMPLEMENTED",
+              "File": "include/config.h",
+              "Description": "Adds the Fairy type.",
+              "Enabled": true,
+              "Value": null,
+              "CanDisable": true
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "EXPAND_PCS",
+              "File": "include/config.h",
+              "Description": "Gives the PC more boxes.",
+              "Enabled": false,
+              "Value": null,
+              "CanDisable": true
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "LEVEL_CAP_VARIABLE",
+              "File": "include/config.h",
+              "Description": "Variable that holds the level cap.",
+              "Enabled": true,
+              "Value": "0x416F",
+              "CanDisable": true
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "ALLOW_SAVE_CHANGES",
+              "File": "armips/include/config.s",
+              "Description": "Lets the build change the save layout.",
+              "Enabled": true,
+              "Value": null,
+              "CanDisable": true
+            }
+          }
+        ]
+      }
+    },
+    "DSPRE.PatchToolboxLogic.GetPatchStatuses": [
+      {
+        "new": "",
+        "set": {
+          "Key": "arm9",
+          "Title": "ARM9 expansion",
+          "Description": "Adds 88 KB of usable ARM9 memory.",
+          "State": "Applied",
+          "Reason": null,
+          "Author": "Mikelan98 and Nømura"
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "dynamicHeaders",
+          "Title": "Dynamic map headers",
+          "Description": "Loads map headers from their own files.",
+          "State": "Available",
+          "Reason": null,
+          "Author": "Nømura"
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "matrix",
+          "Title": "Matrix 0 expansion",
+          "Description": "Lets matrix 0 grow to twice its size.",
+          "State": "Available",
+          "Reason": null,
+          "Author": "AdAstra"
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "scrcmdRepoint",
+          "Title": "Script command table expansion",
+          "Description": "Moves the script command table into the synthetic overlay.",
+          "State": "Unsupported",
+          "Reason": "Needs the ARM9 expansion patch first.",
+          "Author": "AdAstra and MrHam88"
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "sentenceCase",
+          "Title": "Sentence-case Pokémon names",
+          "Description": "Writes Pokémon names as Bulbasaur instead of BULBASAUR.",
+          "State": "Available",
+          "Reason": null,
+          "Author": null
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "sameHeldItemOdds",
+          "Title": "Same held item odds",
+          "Description": "Gives every wild Pokémon the same held item odds.",
+          "State": "Applied",
+          "Reason": null,
+          "Author": null
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "punchingMovesExpanded",
+          "Title": "Punching move list expansion",
+          "Description": "Room for more moves that Iron Fist boosts.",
+          "State": "Available",
+          "Reason": null,
+          "Author": null
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "Key": "martsExpanded",
+          "Title": "Mart expansion",
+          "Description": "Room for more items and marts.",
+          "State": "Available",
+          "Reason": null,
+          "Author": null
+        }
+      }
+    ],
+    "DSPRE.Avalonia.ViewModels.Shell.ChangesViewModel.IsTracking": true,
+    "DSPRE.Avalonia.ViewModels.Shell.ChangesViewModel.FolderName": "heartgold-hack-changes",
+    "DSPRE.Avalonia.ViewModels.Shell.HgeRomReviewViewModel.QueueLoad": null,
+    "DSPRE.RomInfo.InternalNamesPath": {
+      "file": [84, 48, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 48, 49, 82, 48, 49, 48, 49, 0, 0, 0, 0, 0, 0, 0, 0, 68, 48, 49, 82, 48, 49, 48, 49, 0, 0, 0, 0, 0, 0, 0, 0, 76, 48, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 48, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "DSPRE.ROMFiles.MapHeader.UsesDynamicHeaders": true,
+    "DSPRE.FlyTable.Read": [
+      {
+        "new": "",
+        "set": {
+          "HeaderIdGameOver": 0,
+          "LocalX": 8,
+          "LocalY": 6,
+          "HeaderIdFly": 0,
+          "GlobalX": 40,
+          "GlobalY": 70,
+          "IsTeleportPos": true,
+          "UnlockOnMapEntry": true,
+          "UnlockId": 1
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "HeaderIdGameOver": 3,
+          "LocalX": 12,
+          "LocalY": 10,
+          "HeaderIdFly": 3,
+          "GlobalX": 108,
+          "GlobalY": 300,
+          "IsTeleportPos": true,
+          "UnlockOnMapEntry": true,
+          "UnlockId": 2
+        }
+      },
+      {
+        "new": "",
+        "set": {
+          "HeaderIdGameOver": 4,
+          "LocalX": 5,
+          "LocalY": 5,
+          "HeaderIdFly": 4,
+          "GlobalX": 300,
+          "GlobalY": 52,
+          "IsTeleportPos": true,
+          "UnlockOnMapEntry": true,
+          "UnlockId": 3
+        }
+      }
+    ],
+    "DSPRE.Filesystem.SynthOverlay": "no-synthetic-overlay",
+    "DSPRE.Screens.GameTextScreens.Line": "Press START",
+    "DSPRE.RomInfo.OverworldTable": {
+      "new": "",
+      "calls": [
+        [
+          "Add",
+          1,
+          {
+            "new": "",
+            "args": [1, 0]
+          }
+        ],
+        [
+          "Add",
+          3,
+          {
+            "new": "",
+            "args": [3, 0]
+          }
+        ],
+        [
+          "Add",
+          11,
+          {
+            "new": "",
+            "args": [11, 0]
+          }
+        ],
+        [
+          "Add",
+          87,
+          {
+            "new": "",
+            "args": [87, 0]
+          }
+        ]
+      ]
+    },
+    "DSPRE.OverlayUtils+OverlayTable.GetNumberOfOverlays": 20,
+    "DSPRE.ROMFiles.OptionsMenuPatch.ChoiceNames": [
+      "Slow",
+      "Mid",
+      "Fast"
+    ],
+    "DSPRE.ROMFiles.OptionsMenuPatch.GameSettings": null
+  },
+  "pokemon": [
+    {
+      "name": "Bulbasaur",
+      "icon": "pokemon-1.png"
+    },
+    {
+      "name": "Charmander",
+      "icon": "pokemon-4.png"
+    },
+    {
+      "name": "Squirtle",
+      "icon": "pokemon-7.png"
+    },
+    {
+      "name": "Pikachu",
+      "icon": "pokemon-25.png"
+    },
+    {
+      "name": "Eevee",
+      "icon": "pokemon-133.png"
+    },
+    {
+      "name": "Snorlax",
+      "icon": "pokemon-143.png"
+    },
+    {
+      "name": "Chikorita",
+      "icon": "pokemon-152.png"
+    },
+    {
+      "name": "Mareep",
+      "icon": "pokemon-179.png"
+    },
+    {
+      "name": "Turtwig",
+      "icon": "pokemon-387.png"
+    },
+    {
+      "name": "Lucario",
+      "icon": "pokemon-448.png"
+    }
+  ],
+  "items": [
+    {
+      "name": "Poké Ball",
+      "icon": "item-4.png"
+    },
+    {
+      "name": "Potion",
+      "icon": "item-17.png"
+    },
+    {
+      "name": "Antidote",
+      "icon": "item-18.png"
+    },
+    {
+      "name": "Rare Candy",
+      "icon": "item-50.png"
+    },
+    {
+      "name": "Oran Berry",
+      "icon": "item-155.png"
+    },
+    {
+      "name": "Sitrus Berry",
+      "icon": "item-158.png"
+    },
+    {
+      "name": "Leftovers",
+      "icon": "item-234.png"
+    },
+    {
+      "name": "Exp. Share",
+      "icon": "item-216.png"
+    },
+    {
+      "name": "Lucky Egg",
+      "icon": "item-231.png"
+    },
+    {
+      "name": "TM01",
+      "icon": "item-328.png"
+    }
+  ],
+  "moves": [
+    "Tackle",
+    "Ember",
+    "Water Gun",
+    "ThunderShock",
+    "Quick Attack",
+    "Body Slam",
+    "Razor Leaf",
+    "Thunder Wave",
+    "Absorb",
+    "Aura Sphere"
+  ],
+  "trainers": [
+    "Bailey",
+    "Wilton",
+    "Parry",
+    "Hugh",
+    "Silver"
+  ],
+  "views": {
+    "DSPRE.Avalonia.Views.Trainers.TrainerEditorView": {
+      "TrainerNames": "@trainerList",
+      "TrainerClassItems": "@trainerClasses",
+      "TrainerClassIndex": 0,
+      "TrainerName": "Bailey",
+      "PartyCount": 3,
+      "Party": [
+        {
+          "new": "TrainerPartyMonViewModel",
+          "args": [
+            0,
+            "@pokemon",
+            "@moves",
+            "@items",
+            [
+              "-"
+            ],
+            [],
+            false,
+            true,
+            true,
+            true
+          ],
+          "set": {
+            "SpeciesIndex": 4,
+            "Level": 5,
+            "ItemIndex": 2,
+            "PokemonIcon": "@pokemon-icon:4"
+          }
+        },
+        {
+          "new": "TrainerPartyMonViewModel",
+          "args": [
+            1,
+            "@pokemon",
+            "@moves",
+            "@items",
+            [
+              "-"
+            ],
+            [],
+            false,
+            true,
+            true,
+            true
+          ],
+          "set": {
+            "SpeciesIndex": 1,
+            "Level": 6,
+            "ItemIndex": 0,
+            "PokemonIcon": "@pokemon-icon:1"
+          }
+        },
+        {
+          "new": "TrainerPartyMonViewModel",
+          "args": [
+            2,
+            "@pokemon",
+            "@moves",
+            "@items",
+            [
+              "-"
+            ],
+            [],
+            false,
+            true,
+            true,
+            true
+          ],
+          "set": {
+            "SpeciesIndex": 10,
+            "Level": 7,
+            "ItemIndex": 7,
+            "PokemonIcon": "@pokemon-icon:10"
+          }
+        }
+      ],
+      "TrainerItems": [
+        {
+          "new": "TrainerItemSlotViewModel",
+          "args": [
+            "@items"
+          ],
+          "set": {
+            "ItemIndex": 2
+          }
+        },
+        {
+          "new": "TrainerItemSlotViewModel",
+          "args": [
+            "@items"
+          ],
+          "set": {
+            "ItemIndex": 2
+          }
+        },
+        {
+          "new": "TrainerItemSlotViewModel",
+          "args": [
+            "@items"
+          ],
+          "set": {
+            "ItemIndex": 0
+          }
+        },
+        {
+          "new": "TrainerItemSlotViewModel",
+          "args": [
+            "@items"
+          ],
+          "set": {
+            "ItemIndex": 0
+          }
+        }
+      ],
+      "ClassImage": "@pokemon-icon:6"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.WildEditorHGSSView": {
+      "new": "WildEditorHGSSViewModel",
+      "args": [
+        "@pokemon",
+        5
+      ],
+      "Loading": true,
+      "EncounterNames": "@locations",
+      "WalkingRate": 10,
+      "SurfRate": 5,
+      "OldRodRate": 25,
+      "GoodRodRate": 50,
+      "SuperRodRate": 75,
+      "RockSmashRate": 10,
+      "WalkingRows": [
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 1,
+                "_pokemonIcon": "@pokemon-icon:1",
+                "Level": 3
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 2,
+                "_pokemonIcon": "@pokemon-icon:2",
+                "Level": 3
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 3,
+                "_pokemonIcon": "@pokemon-icon:3",
+                "Level": 3
+              }
+            }
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 4,
+                "_pokemonIcon": "@pokemon-icon:4",
+                "Level": 4
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 5,
+                "_pokemonIcon": "@pokemon-icon:5",
+                "Level": 4
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 6,
+                "_pokemonIcon": "@pokemon-icon:6",
+                "Level": 4
+              }
+            }
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 7,
+                "_pokemonIcon": "@pokemon-icon:7",
+                "Level": 5
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 8,
+                "_pokemonIcon": "@pokemon-icon:8",
+                "Level": 5
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 9,
+                "_pokemonIcon": "@pokemon-icon:9",
+                "Level": 5
+              }
+            }
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 4,
+                "_pokemonIcon": "@pokemon-icon:4",
+                "Level": 4
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 5,
+                "_pokemonIcon": "@pokemon-icon:5",
+                "Level": 4
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 6,
+                "_pokemonIcon": "@pokemon-icon:6",
+                "Level": 4
+              }
+            }
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 1,
+                "_pokemonIcon": "@pokemon-icon:1",
+                "Level": 6
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 2,
+                "_pokemonIcon": "@pokemon-icon:2",
+                "Level": 6
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 3,
+                "_pokemonIcon": "@pokemon-icon:3",
+                "Level": 6
+              }
+            }
+          ]
+        }
+      ],
+      "SurfRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "60%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "30%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "5%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 10,
+            "_pokemonIcon": "@pokemon-icon:10",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        }
+      ],
+      "OldRodRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "60%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "30%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "5%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        }
+      ],
+      "GoodRodRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "15%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        }
+      ],
+      "SuperRodRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "15%",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 10,
+            "_pokemonIcon": "@pokemon-icon:10",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        }
+      ],
+      "RockSmashRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "90%",
+            "PokemonIndex": 6,
+            "_pokemonIcon": "@pokemon-icon:6",
+            "MinLevel": 10,
+            "MaxLevel": 15
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "10%",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "MinLevel": 10,
+            "MaxLevel": 15
+          }
+        }
+      ],
+      "RadioRows": [
+        {
+          "new": "WildRadioRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "Slot 1",
+                "PokemonIndex": 5,
+                "_pokemonIcon": "@pokemon-icon:5",
+                "Level": 10
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "Slot 1",
+                "PokemonIndex": 2,
+                "_pokemonIcon": "@pokemon-icon:2",
+                "Level": 10
+              }
+            }
+          ]
+        },
+        {
+          "new": "WildRadioRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "Slot 2",
+                "PokemonIndex": 6,
+                "_pokemonIcon": "@pokemon-icon:6",
+                "Level": 12
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "Slot 2",
+                "PokemonIndex": 9,
+                "_pokemonIcon": "@pokemon-icon:9",
+                "Level": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.WildEditorDPPtView": {
+      "new": "WildEditorDPPtViewModel",
+      "args": [
+        "@pokemon",
+        5
+      ],
+      "Loading": true,
+      "EncounterNames": "@locations",
+      "WalkingRate": 10,
+      "SurfRate": 5,
+      "OldRodRate": 25,
+      "GoodRodRate": 50,
+      "SuperRodRate": 75,
+      "WalkingSlots": [
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 1,
+                "_pokemonIcon": "@pokemon-icon:1",
+                "Level": 3
+              }
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "20%",
+                "PokemonIndex": 4,
+                "_pokemonIcon": "@pokemon-icon:4",
+                "Level": 4
+              }
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 7,
+                "_pokemonIcon": "@pokemon-icon:7",
+                "Level": 5
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 5,
+                "_pokemonIcon": "@pokemon-icon:5",
+                "Level": 5
+              }
+            },
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 8,
+                "_pokemonIcon": "@pokemon-icon:8",
+                "Level": 5
+              }
+            }
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 4,
+                "_pokemonIcon": "@pokemon-icon:4",
+                "Level": 4
+              }
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "new": "WildTimeRow",
+          "args": [
+            {
+              "new": "WildEncounterRow",
+              "args": [
+                "@pokemon",
+                null
+              ],
+              "set": {
+                "Label": "10%",
+                "PokemonIndex": 1,
+                "_pokemonIcon": "@pokemon-icon:1",
+                "Level": 6
+              }
+            },
+            null,
+            null
+          ]
+        }
+      ],
+      "SwarmRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Swarm",
+            "PokemonIndex": 6,
+            "_pokemonIcon": "@pokemon-icon:6",
+            "Level": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Swarm",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "Level": 10
+          }
+        }
+      ],
+      "RadarRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Radar",
+            "PokemonIndex": 5,
+            "_pokemonIcon": "@pokemon-icon:5",
+            "Level": 12
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Radar",
+            "PokemonIndex": 6,
+            "_pokemonIcon": "@pokemon-icon:6",
+            "Level": 12
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Radar",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "Level": 12
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Radar",
+            "PokemonIndex": 10,
+            "_pokemonIcon": "@pokemon-icon:10",
+            "Level": 12
+          }
+        }
+      ],
+      "RubyRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Ruby",
+            "PokemonIndex": 2,
+            "_pokemonIcon": "@pokemon-icon:2",
+            "Level": 8
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Ruby",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "Level": 8
+          }
+        }
+      ],
+      "SapphireRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Sapphire",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "Level": 8
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Sapphire",
+            "PokemonIndex": 2,
+            "_pokemonIcon": "@pokemon-icon:2",
+            "Level": 8
+          }
+        }
+      ],
+      "EmeraldRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Emerald",
+            "PokemonIndex": 4,
+            "_pokemonIcon": "@pokemon-icon:4",
+            "Level": 8
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "Emerald",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "Level": 8
+          }
+        }
+      ],
+      "FireRedRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "FireRed",
+            "PokemonIndex": 1,
+            "_pokemonIcon": "@pokemon-icon:1",
+            "Level": 8
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "FireRed",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "Level": 8
+          }
+        }
+      ],
+      "LeafGreenRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "LeafGreen",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "Level": 8
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "LeafGreen",
+            "PokemonIndex": 1,
+            "_pokemonIcon": "@pokemon-icon:1",
+            "Level": 8
+          }
+        }
+      ],
+      "SurfRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "60%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "30%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "5%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 10,
+            "_pokemonIcon": "@pokemon-icon:10",
+            "MinLevel": 20,
+            "MaxLevel": 30
+          }
+        }
+      ],
+      "OldRodRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "60%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "30%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "5%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 5,
+            "MaxLevel": 10
+          }
+        }
+      ],
+      "GoodRodRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 3,
+            "_pokemonIcon": "@pokemon-icon:3",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "15%",
+            "PokemonIndex": 7,
+            "_pokemonIcon": "@pokemon-icon:7",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 15,
+            "MaxLevel": 20
+          }
+        }
+      ],
+      "SuperRodRows": [
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "40%",
+            "PokemonIndex": 8,
+            "_pokemonIcon": "@pokemon-icon:8",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "15%",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "4%",
+            "PokemonIndex": 9,
+            "_pokemonIcon": "@pokemon-icon:9",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        },
+        {
+          "new": "WildEncounterRow",
+          "args": [
+            "@pokemon",
+            null
+          ],
+          "set": {
+            "Label": "1%",
+            "PokemonIndex": 10,
+            "_pokemonIcon": "@pokemon-icon:10",
+            "MinLevel": 30,
+            "MaxLevel": 40
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.HeadbuttEncounterView": {
+      "IsAvailable": true,
+      "FileNames": "@locations",
+      "NormalEncounters": [
+        {
+          "new": "HeadbuttEncRow",
+          "args": [
+            "Slot 1",
+            {
+              "new": "HeadbuttEncounter",
+              "args": [],
+              "set": {
+                "PokemonID": 1,
+                "MinLevel": 5,
+                "MaxLevel": 10
+              }
+            },
+            "@pokemon",
+            null
+          ]
+        },
+        {
+          "new": "HeadbuttEncRow",
+          "args": [
+            "Slot 2",
+            {
+              "new": "HeadbuttEncounter",
+              "args": [],
+              "set": {
+                "PokemonID": 4,
+                "MinLevel": 5,
+                "MaxLevel": 10
+              }
+            },
+            "@pokemon",
+            null
+          ]
+        },
+        {
+          "new": "HeadbuttEncRow",
+          "args": [
+            "Slot 3",
+            {
+              "new": "HeadbuttEncounter",
+              "args": [],
+              "set": {
+                "PokemonID": 7,
+                "MinLevel": 8,
+                "MaxLevel": 12
+              }
+            },
+            "@pokemon",
+            null
+          ]
+        },
+        {
+          "new": "HeadbuttEncRow",
+          "args": [
+            "Slot 4",
+            {
+              "new": "HeadbuttEncounter",
+              "args": [],
+              "set": {
+                "PokemonID": 5,
+                "MinLevel": 10,
+                "MaxLevel": 15
+              }
+            },
+            "@pokemon",
+            null
+          ]
+        }
+      ],
+      "SpecialEncounters": [
+        {
+          "new": "HeadbuttEncRow",
+          "args": [
+            "Slot 1",
+            {
+              "new": "HeadbuttEncounter",
+              "args": [],
+              "set": {
+                "PokemonID": 6,
+                "MinLevel": 10,
+                "MaxLevel": 20
+              }
+            },
+            "@pokemon",
+            null
+          ]
+        },
+        {
+          "new": "HeadbuttEncRow",
+          "args": [
+            "Slot 2",
+            {
+              "new": "HeadbuttEncounter",
+              "args": [],
+              "set": {
+                "PokemonID": 8,
+                "MinLevel": 10,
+                "MaxLevel": 20
+              }
+            },
+            "@pokemon",
+            null
+          ]
+        }
+      ],
+      "NormalTreeGroups": [
+        "Group 1",
+        "Group 2"
+      ],
+      "SpecialTreeGroups": [
+        "Group 1"
+      ],
+      "SelectedGroupTrees": [
+        {
+          "new": "HeadbuttTreeRow",
+          "args": [
+            "Tree 1",
+            {
+              "new": "HeadbuttTree",
+              "args": [120, 340]
+            },
+            null
+          ]
+        },
+        {
+          "new": "HeadbuttTreeRow",
+          "args": [
+            "Tree 2",
+            {
+              "new": "HeadbuttTree",
+              "args": [124, 342]
+            },
+            null
+          ]
+        },
+        {
+          "new": "HeadbuttTreeRow",
+          "args": [
+            "Tree 3",
+            {
+              "new": "HeadbuttTree",
+              "args": [130, 338]
+            },
+            null
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Items.MartEditorView": {
+      "Shops": [
+        {
+          "new": "MartShopVM",
+          "args": [
+            "Common Mart",
+            "Stock unlocked as the story advances",
+            null
+          ],
+          "set": {
+            "Items": [
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  1,
+                  "@items",
+                  {
+                    "func": 1
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": 0
+                  },
+                  {
+                    "func": null
+                  },
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  2,
+                  "@items",
+                  {
+                    "func": 2
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": 0
+                  },
+                  {
+                    "func": null
+                  },
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  3,
+                  "@items",
+                  {
+                    "func": 3
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": 1
+                  },
+                  {
+                    "func": null
+                  },
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  4,
+                  "@items",
+                  {
+                    "func": 4
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": 2
+                  },
+                  {
+                    "func": null
+                  },
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  5,
+                  "@items",
+                  {
+                    "func": 5
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": 3
+                  },
+                  {
+                    "func": null
+                  },
+                  6
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "new": "MartShopVM",
+          "args": [
+            "Floaroma Town Mart",
+            "Specialty Mart ID 0",
+            null
+          ],
+          "set": {
+            "Items": [
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  1,
+                  "@items",
+                  {
+                    "func": 6
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  null,
+                  null,
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  2,
+                  "@items",
+                  {
+                    "func": 7
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  null,
+                  null,
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  3,
+                  "@items",
+                  {
+                    "func": 8
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  null,
+                  null,
+                  6
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "new": "MartShopVM",
+          "args": [
+            "Blackthorn City Mart",
+            "Specialty Mart ID 1",
+            null
+          ],
+          "set": {
+            "Items": [
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  1,
+                  "@items",
+                  {
+                    "func": 9
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  null,
+                  null,
+                  6
+                ]
+              },
+              {
+                "new": "MartItemRowVM",
+                "args": [
+                  2,
+                  "@items",
+                  {
+                    "func": 10
+                  },
+                  {
+                    "func": null
+                  },
+                  {
+                    "func": null
+                  },
+                  null,
+                  null,
+                  6
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "SelectedShop": {
+        "ref": "Shops.0"
+      }
+    },
+    "DSPRE.Avalonia.Views.Items.ItemEditorView": {
+      "ItemNames": "@items",
+      "MaxItemIndex": 10,
+      "_selectedItemIndex": 1,
+      "ItemIcon": "@item-icon:1",
+      "_price": 200,
+      "_fieldPocketIndex": 2,
+      "_battleUseFuncIndex": 1,
+      "_pokeBallsBattlePocket": true,
+      "_partyUse": false,
+      "_hpRestore": false,
+      "_slpHeal": false,
+      "_psnHeal": false,
+      "_naturalGiftPower": 0,
+      "_flingPower": 0
+    },
+    "DSPRE.Avalonia.Views.Pokemon.StarterEditorView": {
+      "PokemonNames": "@pokemon",
+      "ItemNames": "@items",
+      "_starter1": 7,
+      "_starter2": 2,
+      "_starter3": 3,
+      "_heldItem": 5,
+      "_starterLevel": 5,
+      "_starter1Icon": "@pokemon-icon:7",
+      "_starter2Icon": "@pokemon-icon:2",
+      "_starter3Icon": "@pokemon-icon:3",
+      "_heldItemIcon": "@item-icon:5",
+      "HeldItemIcon": "@item-icon:5"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.MoveDataEditorView": {
+      "MoveNames": "@moves",
+      "TypeNames": "@types",
+      "SplitNames": [
+        "Physical",
+        "Special",
+        "Status"
+      ],
+      "RangeItems": [
+        "One target",
+        "Random opponent",
+        "Both opponents",
+        "User",
+        "All others"
+      ],
+      "BattleSeqItems": [
+        "000 - Hits",
+        "001 - Puts the target to sleep",
+        "002 - May poison the target"
+      ],
+      "ContestNames": [
+        "Cool",
+        "Beauty",
+        "Cute",
+        "Smart",
+        "Tough"
+      ],
+      "Flags": [
+        {
+          "new": "FlagEntry",
+          "args": [],
+          "set": {
+            "Name": "Contact",
+            "IsSet": true
+          }
+        },
+        {
+          "new": "FlagEntry",
+          "args": [],
+          "set": {
+            "Name": "Protect",
+            "IsSet": true
+          }
+        },
+        {
+          "new": "FlagEntry",
+          "args": [],
+          "set": {
+            "Name": "Mirror Move",
+            "IsSet": true
+          }
+        },
+        {
+          "new": "FlagEntry",
+          "args": [],
+          "set": {
+            "Name": "Snatch",
+            "IsSet": false
+          }
+        },
+        {
+          "new": "FlagEntry",
+          "args": [],
+          "set": {
+            "Name": "King's Rock",
+            "IsSet": false
+          }
+        }
+      ],
+      "Description": "A physical attack in which the user charges and slams into the target.",
+      "_selectedMoveIndex": 1,
+      "_typeIndex": 0,
+      "_splitIndex": 0,
+      "_rangeIndex": 0,
+      "_battleSeqIndex": 0,
+      "_contestIndex": 4,
+      "_power": 40,
+      "_accuracy": 100,
+      "_pp": 35,
+      "_priority": 0,
+      "_sideEffectPct": 0
+    },
+    "DSPRE.Avalonia.Views.Pokemon.TradeEditorView": {
+      "new": "TradeEditorViewModel",
+      "live": true
+    },
+    "DSPRE.Avalonia.Views.Pokemon.BreedingItemsView": {
+      "new": "BreedingItemsViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.BugContestTrainersView": {
+      "SpeciesNames": "@pokemon",
+      "OpponentNames": [
+        "Bug Catcher Wade",
+        "Lass Carrie",
+        "Youngster Joey"
+      ],
+      "SelectedOpponent": 0,
+      "Rows": [
+        {
+          "new": "",
+          "args": [
+            1,
+            {
+              "new": "",
+              "set": {
+                "Species": 1,
+                "Day": 0,
+                "Score": 250,
+                "Variation": 10
+              }
+            },
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            2,
+            {
+              "new": "",
+              "set": {
+                "Species": 4,
+                "Day": 1,
+                "Score": 260,
+                "Variation": 10
+              }
+            },
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            3,
+            {
+              "new": "",
+              "set": {
+                "Species": 7,
+                "Day": 2,
+                "Score": 240,
+                "Variation": 10
+              }
+            },
+            {
+              "func": null
+            }
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.BugContestEncounterView": {
+      "IsAvailable": true,
+      "SetNames": [
+        "Tuesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "SelectedSetIndex": 0,
+      "SetDescription": "Pre-National Dex",
+      "Rows": [
+        {
+          "new": "",
+          "args": [
+            {
+              "new": "",
+              "set": {
+                "Species": 1,
+                "MinLevel": 7,
+                "MaxLevel": 18,
+                "Rate": 20,
+                "Score": 40
+              }
+            },
+            "@pokemon",
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            {
+              "new": "",
+              "set": {
+                "Species": 4,
+                "MinLevel": 9,
+                "MaxLevel": 18,
+                "Rate": 20,
+                "Score": 40
+              }
+            },
+            "@pokemon",
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            {
+              "new": "",
+              "set": {
+                "Species": 5,
+                "MinLevel": 12,
+                "MaxLevel": 15,
+                "Rate": 10,
+                "Score": 60
+              }
+            },
+            "@pokemon",
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            {
+              "new": "",
+              "set": {
+                "Species": 8,
+                "MinLevel": 12,
+                "MaxLevel": 15,
+                "Rate": 5,
+                "Score": 80
+              }
+            },
+            "@pokemon",
+            {
+              "func": null
+            }
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.AbilityFlagsEditorView": {
+      "Abilities": [
+        {
+          "new": "",
+          "set": {
+            "Id": 1,
+            "Name": "Overgrow"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 2,
+            "Name": "Blaze"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 3,
+            "Name": "Torrent"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 4,
+            "Name": "Static"
+          }
+        }
+      ],
+      "Selected": {
+        "ref": "Abilities.0"
+      },
+      "Flags": [
+        {
+          "new": "",
+          "set": {
+            "Key": "contact",
+            "Label": "Boosts contact moves",
+            "IsSet": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Key": "weather",
+            "Label": "Changes weather",
+            "IsSet": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Key": "mold",
+            "Label": "Ignored by Mold Breaker",
+            "IsSet": true
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.EggMoveEditorView": {
+      "MonNames": "@pokemon",
+      "MonList": [
+        "Bulbasaur",
+        "Charmander",
+        "Chikorita"
+      ],
+      "SelectedMonIndex": 0,
+      "MoveNames": "@moves",
+      "MoveList": [
+        {
+          "new": "",
+          "set": {
+            "Move": 7,
+            "Name": "Razor Leaf"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Move": 3,
+            "Name": "Water Gun"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Move": 9,
+            "Name": "Absorb"
+          }
+        }
+      ],
+      "MonCountText": "3 Pokémon",
+      "ListSizeText": "List size: 12 / 400 bytes"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.BulkLearnsetEditorView": {
+      "live": true,
+      "new": "BulkLearnsetEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.BugContestPrizesView": {
+      "ItemNames": "@items",
+      "_prizes": {
+        "new": "DSPRE.ROMFiles.BugContestPrizes",
+        "set": {
+          "RollCount": 10,
+          "FirstRunLength": 4,
+          "FirstStart": 1,
+          "SecondStart": 5,
+          "Second": 6,
+          "Third": 7,
+          "Consolation": 2
+        }
+      }
+    },
+    "DSPRE.Avalonia.Views.Pokemon.BugContestEditorView": {
+      "OpponentsVM.SpeciesNames": "@pokemon",
+      "OpponentsVM.OpponentNames": [
+        "Bug Catcher Wade",
+        "Lass Carrie",
+        "Youngster Joey"
+      ],
+      "OpponentsVM.SelectedOpponent": 0,
+      "OpponentsVM.Rows": [
+        {
+          "new": "",
+          "args": [
+            1,
+            {
+              "new": "",
+              "set": {
+                "Species": 1,
+                "Day": 0,
+                "Score": 250,
+                "Variation": 10
+              }
+            },
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            2,
+            {
+              "new": "",
+              "set": {
+                "Species": 4,
+                "Day": 1,
+                "Score": 260,
+                "Variation": 10
+              }
+            },
+            {
+              "func": null
+            }
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            3,
+            {
+              "new": "",
+              "set": {
+                "Species": 7,
+                "Day": 2,
+                "Score": 240,
+                "Variation": 10
+              }
+            },
+            {
+              "func": null
+            }
+          ]
+        }
+      ],
+      "PrizesVM.ItemNames": "@items",
+      "PrizesVM._prizes": {
+        "new": "DSPRE.ROMFiles.BugContestPrizes",
+        "set": {
+          "RollCount": 10,
+          "FirstRunLength": 4,
+          "FirstStart": 1,
+          "SecondStart": 5,
+          "Second": 6,
+          "Third": 7,
+          "Consolation": 2
+        }
+      }
+    },
+    "DSPRE.Avalonia.Views.Pokemon.FriendshipChangesView": {
+      "new": "FriendshipChangesViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.WildHeldItemOddsView": {
+      "new": "WildHeldItemOddsViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.GrowthCurveEditorView": {
+      "new": "GrowthCurveEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.DVCalcNatureViewerView": {
+      "Rows": [
+        {
+          "new": "",
+          "args": [
+            0,
+            0,
+            "Hardy"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            25,
+            3,
+            "Lonely"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            50,
+            7,
+            "Brave"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            128,
+            15,
+            "Adamant"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            255,
+            31,
+            "Naughty"
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.StarterCommandDialogView": {
+      "new": "StarterCommandDialogViewModel",
+      "FileId": 3,
+      "ContainerName": "Script file 3",
+      "VerdictText": "Found in the professor's script",
+      "Candidates": [
+        {
+          "new": "",
+          "set": {
+            "Command": {
+              "new": "",
+              "set": {
+                "FileId": 3,
+                "LineNumber": 12,
+                "Line": "GivePokemon SPECIES_CHIKORITA, 5, ITEM_NONE",
+                "SpeciesArgument": "SPECIES_CHIKORITA",
+                "Level": 5,
+                "HeldItemArgument": "ITEM_NONE",
+                "NamedAsStarter": true
+              }
+            }
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Command": {
+              "new": "",
+              "set": {
+                "FileId": 3,
+                "LineNumber": 18,
+                "Line": "GivePokemon SPECIES_CHARMANDER, 5, ITEM_NONE",
+                "SpeciesArgument": "SPECIES_CHARMANDER",
+                "Level": 5,
+                "HeldItemArgument": "ITEM_NONE",
+                "NamedAsStarter": true
+              }
+            }
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Command": {
+              "new": "",
+              "set": {
+                "FileId": 7,
+                "LineNumber": 40,
+                "Line": "GivePokemon SPECIES_EEVEE, 20, ITEM_NONE",
+                "SpeciesArgument": "SPECIES_EEVEE",
+                "Level": 20,
+                "HeldItemArgument": "ITEM_NONE",
+                "NamedAsStarter": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.CopyMachinesDialogView": {
+      "new": "CopyMachinesDialogViewModel",
+      "args": [
+        "@pokemon",
+        [
+          [1, 2, 3],
+          [4, 5],
+          [7, 8, 9, 10]
+        ],
+        1,
+        {
+          "func": "Bulbasaur"
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.PokedexListsView": {
+      "SpeciesNames": "@pokemon",
+      "Regional": [
+        {
+          "new": "",
+          "set": {
+            "Species": 9,
+            "Text": "001 Turtwig"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Species": 2,
+            "Text": "002 Charmander"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Species": 4,
+            "Text": "003 Pikachu"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Species": 10,
+            "Text": "004 Lucario"
+          }
+        }
+      ],
+      "Entries": [
+        {
+          "new": "",
+          "set": {
+            "Species": 7,
+            "Text": "001 Chikorita"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Species": 8,
+            "Text": "002 Mareep"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Species": 5,
+            "Text": "003 Eevee"
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.ShinyOddsView": {
+      "new": "ShinyOddsViewModel",
+      "_checkValues": 8,
+      "_patchSupported": true,
+      "_installed": true,
+      "_odds": 4096,
+      "_saved": 4096
+    },
+    "DSPRE.Avalonia.Views.Pokemon.TypeChartEditorView": {
+      "new": "TypeChartEditorViewModel",
+      "args": [
+        true
+      ],
+      "_attacker": 0,
+      "_defender": 1,
+      "view": {
+        "calls": [
+          [
+            "BuildGrid"
+          ],
+          [
+            "Paint"
+          ]
+        ]
+      }
+    },
+    "DSPRE.Avalonia.Views.Pokemon.EncounterSlotOddsView": {
+      "new": "EncounterSlotOddsViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SwarmsView": {
+      "live": true,
+      "new": "SwarmsViewModel"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.RoamersView": {
+      "live": true,
+      "new": "RoamersViewModel"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SpecialEncounterTabView": {
+      "live": true,
+      "new": "HoneyTreeEncounterViewModel",
+      "args": [
+        true
+      ],
+      "PokemonIcon": "@pokemon-icon:4"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.TrophyGardenEncounterView": {
+      "live": true,
+      "new": "TrophyGardenEncounterViewModel",
+      "args": [
+        true
+      ],
+      "PokemonIcon": "@pokemon-icon:4"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SafariZoneEncounterView": {
+      "live": true,
+      "new": "SafariZoneEncounterViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SafariZoneGroupView": {
+      "live": true,
+      "new": "SafariZoneEncounterViewModel",
+      "args": [
+        true
+      ],
+      "SpeciesNames": "@pokemon",
+      "SelectedFileIndex": 0,
+      "use": "GrassVM"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SpecialEncountersEditorView": {
+      "live": true,
+      "new": "SpecialEncountersEditorViewModel",
+      "args": [
+        false,
+        -1
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.PokemonEditorView": {
+      "live": true,
+      "new": "PokemonEditorViewModel",
+      "args": [
+        "@pokemon",
+        "@moves",
+        4
+      ],
+      "MonIconBitmap": "@pokemon-icon:4"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.PersonalDataEditorView": {
+      "live": true,
+      "new": "PersonalDataEditorViewModel",
+      "args": [
+        "@pokemon"
+      ],
+      "calls": [
+        [
+          "LoadMon",
+          4
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.TmHmBulkEditorView": {
+      "live": true,
+      "new": "TmHmBulkEditorViewModel",
+      "args": [
+        "@pokemon"
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.TMEditorView": {
+      "live": true,
+      "new": "TMEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.MoveTutorEditorView": {
+      "live": true,
+      "new": "MoveTutorEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.WildIntroEditorView": {
+      "new": "WildIntroEditorViewModel",
+      "StatusText": "3 Pokémon with their own intro",
+      "SpeciesChoices": "@pokemon",
+      "ComboChoices": [
+        "Intro 1",
+        "Intro 2",
+        "Intro 3"
+      ],
+      "SequenceChoices": [
+        "Wild battle",
+        "Legendary battle"
+      ],
+      "SpeciesRows": [
+        {
+          "new": "",
+          "set": {
+            "Title": "Snorlax",
+            "Detail": "Intro 2"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Lucario",
+            "Detail": "Intro 3"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Mareep",
+            "Detail": "Intro 1"
+          }
+        }
+      ],
+      "ComboRows": [
+        {
+          "new": "",
+          "set": {
+            "Title": "Intro 1",
+            "Detail": "Wild battle, 1 Pokémon"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Intro 2",
+            "Detail": "Legendary battle, 1 Pokémon"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Intro 3",
+            "Detail": "Legendary battle, 1 Pokémon"
+          }
+        }
+      ],
+      "SpeciesIndex": 6,
+      "SpeciesComboIndex": 1
+    },
+    "DSPRE.Avalonia.Views.Pokemon.MoveListView": {
+      "view": {
+        "set": {
+          "_vm": {
+            "new": "MoveDataEditorViewModel"
+          },
+          "_kind": "Punching"
+        },
+        "calls": [
+          [
+            "Fill"
+          ]
+        ]
+      }
+    },
+    "DSPRE.Avalonia.Views.Pokemon.FollowerTalkEditorView": {
+      "live": true,
+      "new": "FollowerTalkEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.FollowerTalkPreviewView": {
+      "live": true,
+      "new": "FollowerTalkPreviewViewModel",
+      "args": [
+        {
+          "new": "FollowerTalkEditorViewModel",
+          "args": [
+            true
+          ]
+        }
+      ],
+      "SelectedSpecies": {
+        "ref": "Species.4"
+      }
+    },
+    "DSPRE.Avalonia.Views.Pokemon.PokemonSpriteEditorView": {
+      "new": "PokemonSpriteEditorViewModel",
+      "VariantNames": [
+        "Pikachu"
+      ],
+      "SelectedVariantIndex": 0,
+      "StatusText": "Pikachu, sprites 25 to 30",
+      "CanAddOppositeGenderSprites": true,
+      "AddOppositeGenderLabel": "Add female sprites",
+      "NormalSwatches": [
+        {
+          "new": "",
+          "set": {
+            "Brush": "#000000"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#f8d030"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#c8a000"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#f87070"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#383838"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#ffffff"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#a0a0a0"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#604800"
+          }
+        }
+      ],
+      "ShinySwatches": [
+        {
+          "new": "",
+          "set": {
+            "Brush": "#000000"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#f8b830"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#c88800"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#f85050"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#383838"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#ffffff"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#a0a0a0"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Brush": "#603800"
+          }
+        }
+      ],
+      "MaleFrontNormal": "@pokemon-icon:4",
+      "MaleFrontShiny": "@pokemon-icon:4",
+      "MaleBackNormal": "@pokemon-icon:4",
+      "MaleBackShiny": "@pokemon-icon:4"
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SpriteExportWizardView": {
+      "new": "SpriteExportWizardViewModel",
+      "args": [
+        {
+          "new": "PokemonSpriteEditorViewModel"
+        },
+        null
+      ],
+      "IndividualSprites": [
+        {
+          "new": "",
+          "set": {
+            "Label": "Male back",
+            "IsSelected": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "Male front",
+            "IsSelected": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "Male back (shiny)",
+            "IsSelected": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "Male front (shiny)",
+            "IsSelected": false
+          }
+        }
+      ],
+      "SpriteSheets": [
+        {
+          "new": "",
+          "set": {
+            "Label": "Normal sprite sheet",
+            "IsSelected": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "Shiny sprite sheet",
+            "IsSelected": false
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.SpriteImportWizardView": {
+      "new": "SpriteImportWizardViewModel",
+      "args": [
+        {
+          "new": "PokemonSpriteEditorViewModel"
+        },
+        null
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.HgEngineFormEditorView": {
+      "new": "HgEngineFormEditorViewModel",
+      "args": [
+        "@pokemon"
+      ],
+      "ItemNames": "@items",
+      "MoveNames": "@moves",
+      "<MegaAvailable>k__BackingField": true,
+      "SelectedSpeciesIndex": 10,
+      "StatusText": "Lucario, 2 forms",
+      "Slots": [
+        {
+          "new": "",
+          "set": {
+            "PokemonIndex": 10,
+            "NeedsReversion": true,
+            "MegaItem": 7,
+            "MegaMove": 0,
+            "RevertsTo": 10
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "PokemonIndex": 6,
+            "NeedsReversion": false,
+            "MegaItem": 0,
+            "MegaMove": 0,
+            "RevertsTo": 0
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Pokemon.HgEngineTablesView": {
+      "new": "HgEngineTablesViewModel",
+      "Tables": [
+        "Moon Ball species",
+        "Camouflage type"
+      ],
+      "_infos": [
+        {
+          "new": "",
+          "args": [
+            "Moon Ball species",
+            "src/individual/CalculateBallShakes.c",
+            "MoonBallSpecies",
+            "include/constants/species.h",
+            "SPECIES_",
+            true,
+            null,
+            null
+          ]
+        }
+      ],
+      "_table": 0,
+      "StatusText": "4 entries",
+      "Rows": [
+        {
+          "new": "",
+          "set": {
+            "KeyText": "1",
+            "Choices": "@pokemon",
+            "Index": 2,
+            "Editable": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "KeyText": "2",
+            "Choices": "@pokemon",
+            "Index": 8,
+            "Editable": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "KeyText": "3",
+            "Choices": "@pokemon",
+            "Index": 5,
+            "Editable": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "KeyText": "4",
+            "Choices": "@pokemon",
+            "Index": 9,
+            "Editable": true
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Items.BerryDataEditorView": {
+      "new": "BerryDataEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Items.BpShopEditorView": {
+      "new": "BpShopEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Items.UndergroundMiningView": {
+      "new": "UndergroundMiningViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Items.ItemTableEditorView": {
+      "live": true,
+      "new": "ItemTableEditorViewModel",
+      "args": [
+        "@items",
+        "@maps"
+      ]
+    },
+    "DSPRE.Avalonia.Views.Items.GroundItemScriptsView": {
+      "new": "GroundItemScriptsViewModel",
+      "ItemNames": "@items",
+      "StatusText": "4 item scripts, 3 in use",
+      "NewItemIndex": 4,
+      "NewQuantity": 1,
+      "Entries": [
+        {
+          "new": "",
+          "set": {
+            "ScriptIndex": 0,
+            "ItemId": 1,
+            "ItemName": "Poké Ball",
+            "Quantity": 1,
+            "InUse": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "ScriptIndex": 1,
+            "ItemId": 2,
+            "ItemName": "Potion",
+            "Quantity": 3,
+            "InUse": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "ScriptIndex": 2,
+            "ItemId": 4,
+            "ItemName": "Rare Candy",
+            "Quantity": 1,
+            "InUse": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "ScriptIndex": 3,
+            "ItemId": 8,
+            "ItemName": "Exp. Share",
+            "Quantity": 1,
+            "InUse": false
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Trainers.PokegearRematchView": {
+      "live": true,
+      "new": "PokegearRematchViewModel",
+      "args": [
+        true
+      ],
+      "calls": [
+        [
+          "Load",
+          0
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.Trainers.VsSeekerRematchView": {
+      "live": true,
+      "new": "VsSeekerRematchViewModel",
+      "args": [
+        true
+      ],
+      "calls": [
+        [
+          "Load",
+          0
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.Trainers.TrainerSearchView": {
+      "new": "TrainerSearchViewModel",
+      "args": [
+        "@trainerList",
+        "@trainerClasses",
+        [
+          "Basic",
+          "Expert"
+        ],
+        "@pokemon",
+        "@items"
+      ],
+      "SearchText": "Bailey",
+      "StatusText": "2 trainers found",
+      "Results": [
+        {
+          "new": "",
+          "args": [
+            1,
+            "001 Artist Bailey"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            4,
+            "004 Castle Valet Hugh"
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Trainers.AddTrainerClassView": {
+      "new": "AddTrainerClassViewModel",
+      "ClassName": "Pokéfan",
+      "NameWithArticle": "a Pokéfan",
+      "GenderIndex": 1,
+      "PrizeMultiplier": 12,
+      "SpriteChoices": [
+        "Artist",
+        "Pokéfan",
+        "Sailor"
+      ],
+      "SpriteChoiceIndex": 1,
+      "CanAddMusic": true,
+      "AddMusic": true,
+      "MusicMain": 1102,
+      "StatusText": "Class 104 will be added"
+    },
+    "DSPRE.Avalonia.Views.Trainers.PokegearPhoneBookView": {
+      "live": true,
+      "new": "PokegearPhoneBookViewModel",
+      "args": [1]
+    },
+    "DSPRE.Avalonia.Views.Trainers.TrainerFlagBulkEditorView": {
+      "live": true,
+      "new": "TrainerFlagBulkEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Trainers.TrainerClassesView": {
+      "live": true,
+      "new": "TrainerClassesViewModel",
+      "args": [1],
+      "SpritePreview": "@pokemon-icon:6"
+    },
+    "DSPRE.Avalonia.Views.Trainers.BattleTowerEditorView": {
+      "live": true,
+      "new": "BattleTowerEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Trainers.TrainerSpriteEditorView": {
+      "new": "TrainerSpriteEditorViewModel",
+      "ClassNames": "@trainerClasses",
+      "_entryIds": [0, 1, 2, 3, 4],
+      "_trClassID": 1,
+      "StatusText": "Pokéfan, 2 frames",
+      "SampleName": "Wilton",
+      "FrameThumbnails": [
+        {
+          "new": "",
+          "args": [
+            0,
+            null,
+            0,
+            0,
+            "Frame 0"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            1,
+            null,
+            0,
+            1,
+            "Frame 1"
+          ]
+        }
+      ],
+      "PaletteSwatches": [
+        {
+          "new": "",
+          "args": [
+            0,
+            "#000000"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            1,
+            "#f8f8f8"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            2,
+            "#d8a878"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            3,
+            "#a06838"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            4,
+            "#383838"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            5,
+            "#5878c8"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            6,
+            "#3850a0"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            7,
+            "#c83838"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            8,
+            "#f0d090"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            9,
+            "#808080"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            10,
+            "#b0b0b0"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            11,
+            "#205020"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            12,
+            "#48a048"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            13,
+            "#f8c8c8"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            14,
+            "#702020"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            15,
+            "#101010"
+          ]
+        }
+      ],
+      "TopBarPreview": "@pokemon-icon:6"
+    },
+    "DSPRE.Avalonia.Views.Trainers.TrainerSheetImportView": {
+      "new": "TrainerSheetImportViewModel",
+      "args": [
+        "Drawings",
+        [],
+        [
+          [0, 16316664, 14198904, 10512440, 3684408, 5798088, 3690656, 13121592, 15782032, 8421504, 11579568, 2117664, 4759624, 16304328, 7348256, 1052688]
+        ],
+        {
+          "new": "",
+          "set": {
+            "Columns": 2,
+            "Rows": 1,
+            "Indexed": true,
+            "Colours": [0, 16316664, 14198904, 10512440, 3684408, 5798088, 3690656, 13121592]
+          }
+        },
+        "pokefan-sheet.png",
+        null,
+        [],
+        0
+      ],
+      "Problem": "",
+      "Leftovers": [
+        {
+          "new": "",
+          "set": {
+            "Label": "Frame 2",
+            "Uses": "Used by animation 1",
+            "Part": 0,
+            "Frame": 0
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "Frame 3",
+            "Uses": "",
+            "Part": 0,
+            "Frame": 1
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Trainers.VsIntroEditorView": {
+      "new": "VsIntroEditorViewModel",
+      "StatusText": "3 intros, 5 classes",
+      "SelectedTab": 0,
+      "MugshotRows": [
+        {
+          "new": "",
+          "set": {
+            "Title": "Gym Leaders",
+            "Detail": "",
+            "IsHeader": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Leader Silver",
+            "Detail": "Mugshot 1, music 1102",
+            "IsHeader": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Rival",
+            "Detail": "",
+            "IsHeader": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Castle Valet Hugh",
+            "Detail": "Mugshot 2, music 1104",
+            "IsHeader": false
+          }
+        }
+      ],
+      "IntroRows": [
+        {
+          "new": "",
+          "set": {
+            "Title": "Intro 1",
+            "Detail": "Wild battle",
+            "IsHeader": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Intro 2",
+            "Detail": "Trainer battle",
+            "IsHeader": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Intro 3",
+            "Detail": "Rival battle",
+            "IsHeader": false
+          }
+        }
+      ],
+      "ClassRows": [
+        {
+          "new": "",
+          "set": {
+            "Title": "Artist",
+            "Detail": "Intro 2",
+            "Tick": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Pokéfan",
+            "Detail": "Intro 2",
+            "Tick": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Title": "Leader",
+            "Detail": "Intro 3",
+            "Tick": true
+          }
+        }
+      ],
+      "TrainerChoices": "@trainerList",
+      "ClassChoices": "@trainerClasses",
+      "SequenceChoices": [
+        "Trainer battle",
+        "Rival battle"
+      ],
+      "StyleChoices": [
+        "Bars",
+        "Mugshot",
+        "Flash"
+      ],
+      "TerrainChoices": [
+        "Grass",
+        "Cave",
+        "Water"
+      ],
+      "PreviewImage": "@pokemon-icon:9",
+      "SelectedMugshot": {
+        "ref": "MugshotRows.1"
+      }
+    },
+    "DSPRE.Avalonia.Views.Text.CharMapManagerView": {
+      "live": true,
+      "new": "CharMapManagerViewModel"
+    },
+    "DSPRE.Avalonia.Views.Text.ScriptCommandGuideView": {
+      "live": true,
+      "new": "ScriptCommandGuideViewModel"
+    },
+    "DSPRE.Avalonia.Views.Text.StrVarHelpView": {
+      "live": true,
+      "new": "StrVarHelpViewModel"
+    },
+    "DSPRE.Avalonia.Views.Text.TextEditorView": {
+      "live": true,
+      "new": "TextEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Text.ScriptEditorView": {
+      "new": "ScriptEditorViewModel",
+      "ScriptNames": [
+        "Script file 0",
+        "Script file 1",
+        "Script file 2"
+      ],
+      "SelectedScriptIndex": 1,
+      "StatusText": "Script file 1, 2 scripts",
+      "view": {
+        "calls": [
+          [
+            "PushToEditor",
+            "alias 0x800C as VAR_RESULT\nalias 2550 as FLAG_GOT_POTION\n\nscript TalkToNurse #1:\n    LockAll\n    FacePlayer\n    if FLAG_GOT_POTION == 1 then\n        Jump AlreadyGiven\n    endif\n    Message 0\n    GiveItem 2, 1, VAR_RESULT\n    SetFlag FLAG_GOT_POTION\n    WaitButton\n    CloseMessage\n    ReleaseAll\n    End\n\nAlreadyGiven:\n    Message 1\n    WaitButton\n    CloseMessage\n    ReleaseAll\n    End\n\nscript ReadSign #2:\n    Message 2\n    WaitButton\n    CloseMessage\n    End\n"
+          ]
+        ]
+      }
+    },
+    "DSPRE.Avalonia.Views.Text.LevelScriptEditorView": {
+      "new": "LevelScriptEditorViewModel",
+      "ScriptNames": [
+        "Level script 0",
+        "Level script 1"
+      ],
+      "_selScript": 0,
+      "StatusText": "Level script 0, 2 triggers",
+      "Triggers": [
+        "Script 3 when variable 16385 is 0",
+        "Script 5 on map load"
+      ],
+      "SelectedTriggerIndex": 0,
+      "TriggerTypes": [
+        "Variable value",
+        "Map load",
+        "Map change"
+      ],
+      "TriggerTypeIndex": 0
+    },
+    "DSPRE.Avalonia.Views.Tools.BattleTestsView": {
+      "live": true,
+      "new": "BattleTestsViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Tools.HgEngineSettingsView": {
+      "live": true,
+      "new": "HgEngineSettingsViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Tools.LabelEditorView": {
+      "live": true,
+      "new": "LabelEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Tools.OverlayEditorView": {
+      "new": "OverlayEditorViewModel",
+      "Overlays": [
+        {
+          "new": "",
+          "set": {
+            "Number": 0,
+            "RAMAddressHex": "0x021E5900",
+            "UncompressedSize": 75264,
+            "_isCompressed": true,
+            "_isMarkedCompressed": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Number": 1,
+            "RAMAddressHex": "0x021F8000",
+            "UncompressedSize": 30976,
+            "_isCompressed": false,
+            "_isMarkedCompressed": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Number": 2,
+            "RAMAddressHex": "0x021F8000",
+            "UncompressedSize": 52416,
+            "_isCompressed": true,
+            "_isMarkedCompressed": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Number": 12,
+            "RAMAddressHex": "0x02222E00",
+            "UncompressedSize": 14848,
+            "_isCompressed": false,
+            "_isMarkedCompressed": true
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Tools.PatchToolboxView": {
+      "live": true,
+      "new": "PatchToolboxViewModel"
+    },
+    "DSPRE.Avalonia.Views.Tools.ProjectChecksView": {
+      "live": true,
+      "new": "ProjectChecksViewModel"
+    },
+    "DSPRE.Avalonia.Views.Tools.ResearchHelperView": {
+      "live": true,
+      "new": "ResearchHelperViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Tools.TableEditorView": {
+      "new": "TableEditorViewModel",
+      "args": [
+        "@maps"
+      ],
+      "StatusText": "3 music rules",
+      "ShowConditionalMusic": true,
+      "CondMusicItems": [
+        "Floaroma Town, flag 2000",
+        "Lake Valor, flag 2001",
+        "Cerulean Cave, flag 2002"
+      ],
+      "CondSelectedIndex": 0,
+      "CondHeaderIndex": 0,
+      "CondFlag": 2000,
+      "CondMusic": 1102,
+      "ShowEffectsCombos": true,
+      "ComboItems": [
+        "Combo 0",
+        "Combo 1"
+      ],
+      "ComboSelectedIndex": 0,
+      "VsAnimation": 3,
+      "BattleSseq": 1104,
+      "ShowVsTables": true,
+      "VsTrainerItems": [
+        "Artist",
+        "Leader"
+      ],
+      "VsTrainerSelectedIndex": 0,
+      "TrainerNames": "@trainerClasses",
+      "TrainerClassIndex": 0,
+      "VsPokemonItems": [
+        "Snorlax",
+        "Lucario"
+      ],
+      "VsPokemonSelectedIndex": 0,
+      "PokemonNames": "@pokemon",
+      "PokemonIndex": 6,
+      "TrainerSpriteImage": "@pokemon-icon:6"
+    },
+    "DSPRE.Avalonia.Views.Tools.AddressHelperView": {
+      "new": "AddressHelperViewModel",
+      "AddressInput": "02004800",
+      "StatusText": "2 matches",
+      "Results": [
+        {
+          "new": "",
+          "args": [
+            "arm9.bin",
+            "0x4800"
+          ]
+        },
+        {
+          "new": "",
+          "args": [
+            "overlay 1",
+            "0x0120"
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Tools.HgEngineLinkView": {
+      "live": true,
+      "new": "HgEngineLinkViewModel"
+    },
+    "DSPRE.Avalonia.Views.Shell.ChangesPanel": {
+      "new": "ChangesViewModel",
+      "PanelOpen": true,
+      "Changed": [
+        {
+          "new": "",
+          "set": {
+            "Pill": "Trainer",
+            "Title": "Artist Bailey",
+            "Where": "data/trainers/0001",
+            "Paths": [
+              "data/trainers/0001"
+            ]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Pill": "Text",
+            "Title": "Text archive 0",
+            "Where": "expanded/textArchives/0000.json",
+            "Paths": [
+              "expanded/textArchives/0000.json"
+            ]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Pill": "Map",
+            "Title": "Floaroma Town",
+            "Where": "data/maps/0003",
+            "Paths": [
+              "data/maps/0003"
+            ]
+          }
+        }
+      ],
+      "Untracked": [
+        {
+          "new": "",
+          "set": {
+            "Pill": "Script",
+            "Title": "Script file 7",
+            "Where": "expanded/scripts/0007.s",
+            "Paths": [
+              "expanded/scripts/0007.s"
+            ]
+          }
+        }
+      ],
+      "Outgoing": [
+        {
+          "new": "",
+          "args": [
+            "3f2a1c9",
+            "better wild encounters",
+            "Two days ago"
+          ]
+        }
+      ],
+      "view": {
+        "set": {
+          "Open": true
+        }
+      }
+    },
+    "DSPRE.Avalonia.Views.Shell.TrackingBar": {
+      "new": "ChangesViewModel",
+      "PanelOpen": true,
+      "Changed": [
+        {
+          "new": "",
+          "set": {
+            "Pill": "Trainer",
+            "Title": "Artist Bailey",
+            "Where": "data/trainers/0001",
+            "Paths": [
+              "data/trainers/0001"
+            ]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Pill": "Text",
+            "Title": "Text archive 0",
+            "Where": "expanded/textArchives/0000.json",
+            "Paths": [
+              "expanded/textArchives/0000.json"
+            ]
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Pill": "Map",
+            "Title": "Floaroma Town",
+            "Where": "data/maps/0003",
+            "Paths": [
+              "data/maps/0003"
+            ]
+          }
+        }
+      ],
+      "Untracked": [
+        {
+          "new": "",
+          "set": {
+            "Pill": "Script",
+            "Title": "Script file 7",
+            "Where": "expanded/scripts/0007.s",
+            "Paths": [
+              "expanded/scripts/0007.s"
+            ]
+          }
+        }
+      ],
+      "Outgoing": [
+        {
+          "new": "",
+          "args": [
+            "3f2a1c9",
+            "better wild encounters",
+            "Two days ago"
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Shell.StartPanel": {
+      "new": "RecentProjectsViewModel",
+      "RecentFolders": [
+        {
+          "new": "",
+          "set": {
+            "Path": "D:\\projects\\Platinum hack"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Path": "D:\\projects\\HeartGold remix"
+          }
+        }
+      ],
+      "RecentRoms": [
+        {
+          "new": "",
+          "set": {
+            "Path": "D:\\roms\\heartgold.nds"
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Shell.CompileRomView": {
+      "new": "CompileRomViewModel",
+      "ResultText": "Built heartgold-hack.nds",
+      "IsRunning": false,
+      "Succeeded": true,
+      "LogLines": [
+        "Packing text archives",
+        "Packing scripts",
+        "Packing NARCs: 12 of 12",
+        "Writing the ROM",
+        "Built heartgold-hack.nds"
+      ]
+    },
+    "DSPRE.Avalonia.Views.Shell.CommandPaletteView": {
+      "new": "CommandPaletteViewModel",
+      "args": [
+        [
+          {
+            "new": "",
+            "set": {
+              "Name": "Trainer editor"
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "Text editor"
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "Wild Pokémon editor"
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "Script editor"
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Name": "Save project"
+            }
+          }
+        ],
+        {
+          "func": []
+        }
+      ],
+      "SearchText": "editor"
+    },
+    "DSPRE.Avalonia.Views.Shell.EmulatorPickerView": {
+      "live": true,
+      "new": "EmulatorPickerViewModel"
+    },
+    "DSPRE.Avalonia.Views.Shell.SettingsWindowView": {
+      "live": true,
+      "new": "SettingsWindowViewModel"
+    },
+    "DSPRE.Avalonia.Views.Shell.WelcomeView": {
+      "live": true,
+      "new": "WelcomeViewModel"
+    },
+    "DSPRE.Avalonia.Views.Shell.HgEngineHooksView": {
+      "new": "HgEngineHooksViewModel",
+      "StatusText": "3 hooks",
+      "Binaries": [
+        "arm9",
+        "overlay 12"
+      ],
+      "NewListChoices": [
+        "hooks",
+        "repoints"
+      ],
+      "Rows": [
+        {
+          "new": "",
+          "set": {
+            "Entry": {
+              "new": "",
+              "set": {
+                "OverlayNumber": -1,
+                "Symbol": "CheckLevelCap",
+                "Address": 33582476,
+                "Parsed": true
+              }
+            },
+            "Offset": "0x6D8C",
+            "Size": "4",
+            "List": "hooks"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Entry": {
+              "new": "",
+              "set": {
+                "OverlayNumber": 12,
+                "Symbol": "FairyTypeChart",
+                "Address": 35894976,
+                "Parsed": true
+              }
+            },
+            "Offset": "0x5AC0",
+            "Size": "8",
+            "List": "hooks"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Entry": {
+              "new": "",
+              "set": {
+                "OverlayNumber": -1,
+                "Symbol": "SpeciesTable",
+                "Address": 33682080,
+                "Parsed": true
+              }
+            },
+            "Offset": "0x1F2A0",
+            "Size": "4",
+            "List": "repoints"
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Shell.CsvImportReviewView": {
+      "new": "CsvImportReviewViewModel",
+      "args": [
+        {
+          "call": "DSPRE.Csv.CsvImportSession.FromText",
+          "args": [
+            {
+              "new": "LearnsetCsv",
+              "args": [
+                "@pokemon",
+                "@moves",
+                11,
+                -1,
+                {
+                  "func": {
+                    "new": "",
+                    "args": [
+                      [],
+                      null
+                    ]
+                  }
+                }
+              ]
+            },
+            "Pokemon ID,Pokemon Name,Level,Move ID,Move Name\n1,Bulbasaur,1,1,Tackle\n1,Bulbasaur,7,7,Razor Leaf\n4,Pikachu,x,4,ThunderShock\n5,Eevee,8,99,Hyper Beam\n",
+            "learnsets.csv"
+          ]
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Shell.HgeRomReviewView": {
+      "new": "HgeRomReviewViewModel",
+      "Species": [
+        {
+          "new": "",
+          "set": {
+            "Label": "001 Bulbasaur"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "002 Charmander"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "003 Squirtle"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Label": "004 Pikachu"
+          }
+        }
+      ],
+      "_selectedSpeciesIndex": 3,
+      "PaletteNote": "Palette 1",
+      "Icons": [
+        {
+          "new": "",
+          "set": {
+            "Caption": "Party icon",
+            "Picture": "@pokemon-icon:4",
+            "Whynot": null
+          }
+        }
+      ],
+      "FollowerNote": "Follower 25",
+      "Followers": [
+        {
+          "new": "",
+          "set": {
+            "Caption": "Follower",
+            "Picture": null,
+            "Whynot": "No follower sprite in this build"
+          }
+        }
+      ],
+      "SpriteNote": "Sprites 150 to 155",
+      "Sprites": [
+        {
+          "new": "",
+          "set": {
+            "Caption": "Front",
+            "Picture": "@pokemon-icon:4",
+            "Whynot": null
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Caption": "Back",
+            "Picture": "@pokemon-icon:4",
+            "Whynot": null
+          }
+        }
+      ],
+      "ArchiveSummary": "4 members, all readable",
+      "ArchiveIsHealthy": true,
+      "Members": [
+        {
+          "new": "",
+          "set": {
+            "Index": 150,
+            "Size": "6 KB",
+            "ReadAs": "Drawing",
+            "Holds": "Front",
+            "State": "OK"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Index": 151,
+            "Size": "6 KB",
+            "ReadAs": "Drawing",
+            "Holds": "Back",
+            "State": "OK"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Index": 152,
+            "Size": "40 B",
+            "ReadAs": "Palette",
+            "Holds": "Normal",
+            "State": "OK"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Index": 153,
+            "Size": "40 B",
+            "ReadAs": "Palette",
+            "Holds": "Shiny",
+            "State": "OK"
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Shell.MainWindowView": {
+      "new": "MainWindowViewModel"
+    },
+    "DSPRE.Avalonia.Views.World.AreaDataEditorView": {
+      "live": true,
+      "new": "AreaDataEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.BuildingEditorView": {
+      "live": true,
+      "new": "BuildingEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.CameraEditorView": {
+      "live": true,
+      "new": "CameraEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.EventEditorView": {
+      "live": true,
+      "new": "EventEditorViewModel",
+      "args": [
+        true
+      ],
+      "OwSpritePreview": "@pokemon-icon:5"
+    },
+    "DSPRE.Avalonia.Views.World.HeaderEditorView": {
+      "live": true,
+      "new": "HeaderEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.HeaderFieldsView": {
+      "live": true,
+      "new": "HeaderEditorViewModel",
+      "args": [
+        true
+      ],
+      "calls": [
+        [
+          "SetupAsync",
+          null
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.HeaderSidebarView": {
+      "live": true,
+      "new": "HeaderEditorViewModel",
+      "args": [
+        true
+      ],
+      "calls": [
+        [
+          "SetupAsync",
+          null
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.HeaderToolbarView": {
+      "live": true,
+      "new": "HeaderEditorViewModel",
+      "args": [
+        true
+      ],
+      "calls": [
+        [
+          "SetupAsync",
+          null
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.MapsWorkspaceView": {
+      "live": true,
+      "new": "HeaderEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.HeaderSearchView": {
+      "live": true,
+      "new": "HeaderSearchViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.MapEditorView": {
+      "live": true,
+      "new": "MapEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.MatrixEditorView": {
+      "live": true,
+      "new": "MatrixEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.DistortionWorldView": {
+      "live": true,
+      "new": "DistortionWorldViewModel"
+    },
+    "DSPRE.Avalonia.Views.World.MapModelEditorView": {
+      "live": true,
+      "new": "MapModelEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.World.MapTilesView": {
+      "live": true,
+      "new": "MapTilesViewModel"
+    },
+    "DSPRE.Avalonia.Views.World.AddOverworldEntryView": {
+      "new": "AddOverworldEntryViewModel",
+      "blank": true,
+      "StatusText": "Picks an appearance slot",
+      "AppearanceIdText": "250",
+      "<SlotOptions>k__BackingField": [
+        {
+          "new": "",
+          "set": {
+            "Id": 250,
+            "Label": "Unused slot #250",
+            "Fits": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 251,
+            "Label": "Unused slot #251",
+            "Fits": true
+          }
+        }
+      ],
+      "<CloneOptions>k__BackingField": [
+        {
+          "new": "",
+          "set": {
+            "Id": 3,
+            "Label": "3 Youngster",
+            "Fits": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 11,
+            "Label": "11 Lass",
+            "Fits": true
+          }
+        }
+      ],
+      "ImageInfoText": "32 x 32, 16 colours",
+      "ImagePreview": "@pokemon-icon:5"
+    },
+    "DSPRE.Avalonia.Views.World.FlyEditorView": {
+      "live": true,
+      "new": "FlyEditorViewModel",
+      "args": [
+        "@maps"
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.SpawnEditorView": {
+      "live": true,
+      "new": "SpawnEditorViewModel",
+      "args": [
+        "@maps"
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.AddTexturesDialogView": {
+      "new": "DSPRE.Avalonia.ViewModels.World.MapTilesViewModel+TexturePlan",
+      "Pictures": [
+        {
+          "new": "",
+          "set": {
+            "Name": "grass_a",
+            "Said": "New",
+            "Clash": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Name": "road_b",
+            "Said": "New",
+            "Clash": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Name": "tree_c",
+            "Said": "Differs",
+            "Clash": true
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.BuildingModelPickerView": {
+      "new": "BuildingModelPickerViewModel",
+      "StatusText": "4 models",
+      "Search": "",
+      "Shown": [
+        {
+          "new": "",
+          "set": {
+            "Id": 0,
+            "Name": "House"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 1,
+            "Name": "Pokémon Center"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 2,
+            "Name": "Poké Mart"
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Id": 3,
+            "Name": "Gym"
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.MapImportReviewView": {
+      "new": "MapImportReviewViewModel",
+      "blank": true,
+      "<Title>k__BackingField": "route_1.glb",
+      "<Textures>k__BackingField": [
+        {
+          "new": "",
+          "set": {
+            "Name": "grass_a",
+            "Palette": false
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Name": "grass_a_pl",
+            "Palette": true
+          }
+        },
+        {
+          "new": "",
+          "set": {
+            "Name": "rock_b",
+            "Palette": false
+          }
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.World.MapGeometryView": {
+      "new": "MapGeometryViewModel",
+      "SizeNote": "32 x 32 tiles",
+      "Note": "6 plates",
+      "ShowPlates": true,
+      "AvailablePictures": [
+        "grass_a",
+        "road_b"
+      ],
+      "PickedPicture": 0,
+      "AvailableColours": [
+        "Palette 0",
+        "Palette 1"
+      ],
+      "PickedColours": 0
+    },
+    "DSPRE.Avalonia.Views.Graphics.BannerEditorView": {
+      "live": true,
+      "new": "BannerEditorViewModel",
+      "IconPreview": "@pokemon-icon:4"
+    },
+    "DSPRE.Avalonia.Views.Graphics.BannerLayoutView": {
+      "live": true,
+      "new": "BannerLayoutViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.BattlePressView": {
+      "live": true,
+      "new": "BattlePressViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.BottomScreenEditorView": {
+      "live": true,
+      "new": "BottomScreenEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.CellAnimationEditorView": {
+      "live": true,
+      "new": "CellAnimationEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.CellAnimationPickerView": {
+      "live": true,
+      "new": "CellAnimationPickerViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.FontEditorView": {
+      "live": true,
+      "new": "FontEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.HpBarLayoutEditorView": {
+      "live": true,
+      "new": "HpBarLayoutEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ModelBrowserView": {
+      "live": true,
+      "new": "ModelBrowserViewModel",
+      "TexturePreview": "@item-icon:2"
+    },
+    "DSPRE.Avalonia.Views.Graphics.OptionsExtraView": {
+      "live": true,
+      "new": "OptionsExtraViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ParticleEditorView": {
+      "live": true,
+      "new": "ParticleEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ParticleLibraryView": {
+      "live": true,
+      "new": "ParticleLibraryViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.TitleScreenEditorView": {
+      "live": true,
+      "new": "TitleScreenEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.TrainerCardEditorView": {
+      "live": true,
+      "new": "TrainerCardEditorViewModel",
+      "CardFrontPreview": "@pokemon-icon:9"
+    },
+    "DSPRE.Avalonia.Views.Graphics.BallCapsuleEditorView": {
+      "live": true,
+      "new": "BallCapsuleEditorViewModel",
+      "args": [
+        "@pokemon"
+      ]
+    },
+    "DSPRE.Avalonia.Views.Graphics.BtxEditorView": {
+      "live": true,
+      "new": "BtxEditorViewModel",
+      "args": [
+        true
+      ],
+      "CurrentImage": "@pokemon-icon:5"
+    },
+    "DSPRE.Avalonia.Views.Graphics.NsbtxEditorView": {
+      "live": true,
+      "new": "NsbtxEditorViewModel",
+      "args": [
+        true
+      ],
+      "Preview": "@item-icon:7"
+    },
+    "DSPRE.Avalonia.Views.Graphics.DungeonCutinEditorView": {
+      "live": true,
+      "new": "DungeonCutinEditorViewModel",
+      "args": [
+        "@maps"
+      ]
+    },
+    "DSPRE.Avalonia.Views.Graphics.GraphicsBrowserView": {
+      "live": true,
+      "new": "GraphicsBrowserViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Graphics.ScreensEditorView": {
+      "live": true,
+      "new": "ScreensEditorViewModel",
+      "args": [
+        true
+      ]
+    },
+    "DSPRE.Avalonia.Views.Graphics.PokedexGraphicsEditorView": {
+      "live": true,
+      "new": "ScreenPagesEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ScreenPagesLayoutView": {
+      "live": true,
+      "new": "ScreenPagesEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ScreenPagesView": {
+      "live": true,
+      "new": "ScreenPagesEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.SummaryScreenEditorView": {
+      "live": true,
+      "new": "ScreenPagesEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ScreenButtonsView": {
+      "live": true,
+      "new": "ScreenButtonsViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ScreenWindowLayoutView": {
+      "live": true,
+      "new": "ScreenWindowLayoutViewModel"
+    },
+    "DSPRE.Avalonia.Views.Graphics.GraphicPainterView": {
+      "new": "GraphicPainterViewModel",
+      "blank": true,
+      "Picture": "@pokemon-icon:3"
+    },
+    "DSPRE.Avalonia.Views.Graphics.OverworldProfilePickerView": {
+      "new": "OverworldProfilePickerViewModel",
+      "args": [
+        [
+          {
+            "new": "",
+            "set": {
+              "Label": "4 frames, 32 x 32"
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Label": "9 frames, 32 x 32"
+            }
+          },
+          {
+            "new": "",
+            "set": {
+              "Label": "1 frame, 64 x 64"
+            }
+          }
+        ]
+      ]
+    },
+    "DSPRE.Avalonia.Views.Graphics.PaletteColorEditorView": {
+      "new": "PaletteColorEditorViewModel",
+      "blank": true
+    },
+    "DSPRE.Avalonia.Views.Graphics.TilesetBuilderView": {
+      "new": "TilesetBuilderViewModel",
+      "blank": true,
+      "Before": "@item-icon:5",
+      "After": "@item-icon:5"
+    },
+    "DSPRE.Avalonia.Views.Graphics.ScreenCursorView": {
+      "new": "ScreenButtonsViewModel"
+    },
+    "DSPRE.Avalonia.Views.Audio.AudioEditorView": {
+      "live": true,
+      "new": "AudioEditorViewModel",
+      "args": [
+        "@pokemon"
+      ]
+    },
+    "DSPRE.Avalonia.Views.Battle.AnimatedPreviewWindow": {
+      "live": true,
+      "new": "AnimatedPreviewViewModel"
+    },
+    "DSPRE.Avalonia.Views.Battle.BattleDisplayEditorView": {
+      "live": true,
+      "new": "BattleDisplayEditorViewModel",
+      "args": [
+        {
+          "new": "PokemonSpriteEditorViewModel"
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Battle.BattleSceneControl": {
+      "live": true,
+      "new": "BattleDisplayEditorViewModel",
+      "args": [
+        {
+          "new": "PokemonSpriteEditorViewModel"
+        }
+      ]
+    },
+    "DSPRE.Avalonia.Views.Battle.BattleMessageEditorView": {
+      "live": true,
+      "new": "BattleMessageEditorViewModel",
+      "args": [1],
+      "ClassImage": "@pokemon-icon:6"
+    },
+    "DSPRE.Avalonia.Views.Battle.BattleSceneBrowserView": {
+      "live": true,
+      "new": "BattleSceneBrowserViewModel"
+    },
+    "DSPRE.Avalonia.Views.Battle.BattleScreenEditorView": {
+      "live": true,
+      "new": "BattleScreenEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Battle.BattleScriptEditorView": {
+      "live": true,
+      "new": "BattleScriptEditorViewModel"
+    },
+    "DSPRE.Avalonia.Views.Battle.MoveBackgroundEditorView": {
+      "live": true,
+      "new": "MoveBackgroundEditorViewModel",
+      "args": [
+        true
+      ]
+    }
+  },
+  "trainerClasses": [
+    "Artist",
+    "Pokéfan",
+    "Sailor",
+    "Castle Valet",
+    "Leader"
+  ],
+  "abilities": [
+    "Shadow Tag",
+    "Thick Fat",
+    "Rivalry",
+    "Hydration",
+    "Tinted Lens"
+  ],
+  "types": [
+    "POISON",
+    "ROCK",
+    "GHOST",
+    "PSYCHIC",
+    "DRAGON"
+  ],
+  "locations": [
+    "Floaroma Town",
+    "Lake Valor",
+    "Battleground",
+    "Blackthorn City",
+    "Cerulean Cave"
+  ],
+  "maps": [
+    "220 -   D27R0102",
+    "232 -   T24R0201",
+    "262 -   C11PC0103",
+    "475 -   T03PC0101",
+    "532 -   R05R0202"
+  ],
+  "trainerList": [
+    "Artist Bailey",
+    "Pokéfan Wilton",
+    "Sailor Parry",
+    "Castle Valet Hugh",
+    "Leader Silver"
+  ],
+  "files": {
+    "PersonalPokeData": {
+      "1": [45, 49, 49, 45, 65, 65, 0, 0, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "2": [39, 52, 43, 65, 60, 50, 1, 1, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "3": [44, 48, 65, 43, 50, 64, 2, 2, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "4": [35, 55, 40, 90, 50, 50, 3, 3, 45, 64, 1, 0, 0, 0, 0, 0, 127, 20, 70, 0, 1, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "5": [55, 55, 50, 55, 45, 65, 4, 4, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "6": [160, 110, 65, 30, 65, 110, 0, 0, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "7": [45, 49, 65, 45, 49, 65, 1, 1, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "8": [55, 40, 40, 35, 65, 45, 2, 2, 45, 64, 1, 0, 0, 0, 0, 0, 127, 20, 70, 0, 1, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "9": [55, 68, 64, 31, 45, 55, 3, 3, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "10": [70, 110, 70, 90, 115, 70, 4, 0, 45, 64, 1, 0, 0, 0, 0, 0, 31, 20, 70, 0, 1, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "0": [0, 0, 0, 0, 0, 0, 0, 0, 45, 64, 1, 0, 0, 0, 0, 0, 255, 20, 70, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "TradeData": {
+      "0": [4, 0, 0, 0, 31, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0, 31, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 57, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 18, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0],
+      "1": [8, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 49, 212, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 118, 152, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0],
+      "2": [10, 0, 0, 0, 31, 0, 0, 0, 31, 0, 0, 0, 31, 0, 0, 0, 31, 0, 0, 0, 31, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 103, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "Headbutt": {
+      "0": [2, 0, 1, 0, 1, 0, 5, 10, 4, 0, 6, 11, 7, 0, 7, 12, 5, 0, 8, 13, 1, 0, 9, 14, 4, 0, 10, 15, 7, 0, 11, 16, 5, 0, 12, 17, 1, 0, 13, 18, 4, 0, 14, 19, 7, 0, 15, 20, 5, 0, 16, 21, 6, 0, 15, 20, 10, 0, 15, 20, 6, 0, 15, 20, 10, 0, 15, 20, 6, 0, 15, 20, 10, 0, 15, 20, 100, 0, 44, 1, 104, 0, 50, 1, 108, 0, 56, 1, 112, 0, 62, 1, 116, 0, 68, 1, 120, 0, 74, 1, 130, 0, 44, 1, 134, 0, 50, 1, 138, 0, 56, 1, 142, 0, 62, 1, 146, 0, 68, 1, 150, 0, 74, 1, 160, 0, 44, 1, 164, 0, 50, 1, 168, 0, 56, 1, 172, 0, 62, 1, 176, 0, 68, 1, 180, 0, 74, 1],
+      "1": [1, 0, 1, 0, 8, 0, 5, 10, 9, 0, 6, 11, 2, 0, 7, 12, 8, 0, 8, 13, 9, 0, 9, 14, 2, 0, 10, 15, 8, 0, 11, 16, 9, 0, 12, 17, 2, 0, 13, 18, 8, 0, 14, 19, 9, 0, 15, 20, 2, 0, 16, 21, 3, 0, 15, 20, 3, 0, 15, 20, 3, 0, 15, 20, 3, 0, 15, 20, 3, 0, 15, 20, 3, 0, 15, 20, 100, 0, 44, 1, 104, 0, 50, 1, 108, 0, 56, 1, 112, 0, 62, 1, 116, 0, 68, 1, 120, 0, 74, 1, 130, 0, 44, 1, 134, 0, 50, 1, 138, 0, 56, 1, 142, 0, 62, 1, 146, 0, 68, 1, 150, 0, 74, 1]
+    },
+    "Learnsets": {
+      "1": [1, 2, 7, 14, 9, 26, 255, 255],
+      "2": [1, 2, 2, 14, 5, 34, 255, 255],
+      "3": [1, 2, 3, 14, 6, 26, 255, 255],
+      "4": [4, 2, 8, 10, 5, 26, 255, 255],
+      "5": [1, 2, 5, 16, 6, 44, 255, 255],
+      "6": [1, 2, 6, 18, 255, 255, 0, 0],
+      "7": [1, 2, 7, 12, 9, 24, 255, 255],
+      "8": [1, 2, 8, 18, 255, 255, 0, 0],
+      "9": [1, 2, 9, 18, 255, 255, 0, 0],
+      "10": [5, 2, 10, 2, 255, 255, 0, 0],
+      "0": [255, 255, 0, 0]
+    },
+    "Evolutions": {
+      "0": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "3": [4, 0, 36, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "4": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "5": [4, 0, 30, 0, 10, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "6": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "7": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "8": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "9": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "10": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "FollowerTalkTriggers": {
+      "0": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 208, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0],
+      "1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0],
+      "2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 192, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0]
+    },
+    "FollowerTalkReactions": {
+      "0": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "FollowerTalkMoves": {
+      "0": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "FollowerSpeciesGroups": {
+      "0": [0, 1, 1, 2, 3, 3, 4, 2, 1, 2, 4]
+    },
+    "RockSmash": {
+      "0": [25, 0, 0, 0],
+      "1": [50, 0, 1, 0],
+      "2": [0, 0, 0, 0],
+      "3": [25, 0, 2, 0],
+      "4": [10, 0, 0, 0]
+    },
+    "TrainerProperties": {
+      "0": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "1": [0, 0, 0, 2, 2, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "2": [0, 1, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "3": [0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      "4": [0, 3, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0],
+      "5": [0, 4, 0, 3, 2, 0, 2, 0, 3, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "BattleTowerPokemon": {
+      "0": [4, 0, 4, 0, 5, 0, 8, 0, 6, 0, 12, 5, 7, 0, 0, 0],
+      "1": [6, 0, 6, 0, 1, 0, 9, 0, 5, 0, 3, 2, 6, 0, 0, 0],
+      "2": [10, 0, 10, 0, 5, 0, 8, 0, 2, 0, 40, 3, 9, 0, 0, 0]
+    },
+    "BattleHallPokemon": {
+      "0": [4, 0, 4, 0, 5, 0, 8, 0, 6, 0, 12, 5, 7, 0, 0, 0],
+      "1": [6, 0, 6, 0, 1, 0, 9, 0, 5, 0, 3, 2, 6, 0, 0, 0],
+      "2": [10, 0, 10, 0, 5, 0, 8, 0, 2, 0, 40, 3, 9, 0, 0, 0]
+    },
+    "BattleTowerTrainers": {
+      "0": [0, 0, 2, 0, 0, 0, 2, 0],
+      "1": [2, 0, 1, 0, 1, 0]
+    },
+    "DynamicHeaders": {
+      "0": [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 78, 4, 78, 4, 0, 0, 0, 1, 0, 1, 0, 0],
+      "1": [1, 1, 0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 80, 4, 80, 4, 1, 0, 1, 1, 2, 18, 16, 0],
+      "2": [2, 2, 0, 0, 0, 0, 3, 0, 3, 0, 2, 0, 82, 4, 82, 4, 2, 0, 2, 1, 0, 35, 32, 0],
+      "3": [255, 3, 0, 0, 2, 0, 4, 0, 4, 0, 3, 0, 84, 4, 86, 4, 3, 0, 3, 1, 4, 1, 48, 0],
+      "4": [3, 4, 0, 0, 0, 0, 5, 0, 5, 0, 4, 0, 78, 4, 78, 4, 4, 0, 4, 1, 0, 49, 0, 0]
+    },
+    "Matrices": {
+      "0": [3, 2, 1, 1, 5, 70, 73, 69, 76, 68, 0, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 255, 255],
+      "1": [1, 1, 0, 0, 8, 84, 48, 49, 82, 48, 49, 48, 49, 5, 0],
+      "2": [2, 2, 0, 0, 8, 68, 48, 49, 82, 48, 49, 48, 49, 6, 0, 7, 0, 8, 0, 9, 0]
+    },
+    "EventFiles": {
+      "0": [1, 0, 0, 0, 2, 0, 0, 0, 10, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 3, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 6, 0, 0, 0, 0, 0, 2, 0, 11, 0, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 9, 0, 0, 0, 0, 0, 3, 0, 87, 0, 0, 0, 0, 0, 209, 7, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 16, 0, 20, 0, 1, 0, 0, 0, 0, 0, 0, 0, 5, 0, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 7, 0, 12, 0, 30, 0, 3, 0, 1, 0, 0, 0, 0, 0, 1, 64],
+      "1": [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "2": [1, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "3": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "4": [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "AreaData": {
+      "0": [0, 0, 0, 0, 0, 0, 0, 1],
+      "1": [1, 0, 1, 0, 0, 0, 1, 0],
+      "2": [2, 0, 2, 0, 0, 0, 0, 2],
+      "3": [0, 0, 3, 0, 0, 0, 1, 1],
+      "4": [1, 0, 4, 0, 0, 0, 0, 0]
+    },
+    "MapTextures": {},
+    "BuildingTextures": {},
+    "OWSprites": {},
+    "PokeAnim": {},
+    "PokemonSpriteOffsets": {}
+  },
+  "texts": {
+    "1": [
+      "Sparky",
+      "Fluffy",
+      "Rex",
+      "Wilton",
+      "Hugh",
+      "Parry"
+    ],
+    "265": [
+      "{name} is happy to be out walking.",
+      "{name} is sniffing the grass.",
+      "{name} looks sleepy.",
+      "{name} is enjoying the sun.",
+      "{name} shook off the rain."
+    ],
+    "901": [
+      "Bailey",
+      "Parry"
+    ],
+    "902": [
+      "A battle of art!",
+      "My art lost.",
+      "My art wins.",
+      "Ahoy!",
+      "Sunk!",
+      "Smooth sailing!"
+    ],
+    "TrainerClassMessageNumber": [
+      "Artist",
+      "Pokéfan",
+      "Sailor",
+      "Castle Valet",
+      "Leader"
+    ],
+    "TrainerClassWithArticleMessageNumber": [
+      "an Artist",
+      "a Pokéfan",
+      "a Sailor",
+      "a Castle Valet",
+      "a Leader"
+    ],
+    "0": [
+      "Welcome to the world of Pokémon!",
+      "The adventure begins here.",
+      "Saving. Do not turn off the power.",
+      "There is a Poké Ball on the ground.",
+      "Obtained a Potion!"
+    ],
+    "LocationNamesTextNumber": [
+      "Floaroma Town",
+      "Lake Valor",
+      "Battleground",
+      "Blackthorn City",
+      "Cerulean Cave"
+    ]
+  }
+}

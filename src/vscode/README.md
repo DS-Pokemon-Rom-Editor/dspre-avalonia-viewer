@@ -43,6 +43,7 @@ files need a rebuild, and the preview offers one.
 | `dspreViewer.dspreRoot` | The DSPRE checkout the open file is in |
 | `dspreViewer.dotnetPath` | `dotnet` |
 | `dspreViewer.dummyDataDir` | The dummy data shipped with the extension |
+| `dspreViewer.checkForUpdates` | On (checks once a day) |
 
 ## About
 

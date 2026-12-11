@@ -70,6 +70,11 @@
           "type": "string",
           "default": "",
           "description": "Folder with dummy-data.json. Empty uses the one shipped with the extension."
+        },
+        "dspreViewer.checkForUpdates": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check GitHub for a newer release once a day and offer to install it."
         }
       }
     }

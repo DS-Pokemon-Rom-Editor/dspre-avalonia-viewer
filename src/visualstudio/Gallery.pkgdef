@@ -1,0 +1,5 @@
+[$RootKey$\ExtensionManager\Repositories\{7ade96b0-385e-46a5-8575-3dd4b1fa0814}]
+@="https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer/releases/latest/download/feed.xml"
+"Priority"=dword:00000064
+"Protocol"="Atom Feed"
+"DisplayName"="DSPRE XAML Preview"

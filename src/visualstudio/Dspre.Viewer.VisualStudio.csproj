@@ -1,0 +1,53 @@
+<Project>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- One package for Visual Studio 2022 and 2026: built against 2022's SDK, run in either. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Dspre.Viewer.VisualStudio</RootNamespace>
+    <AssemblyName>Dspre.Viewer.VisualStudio</AssemblyName>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <!-- The DLL has no strong name, so Visual Studio needs its path to load it and its menus. -->
+    <UseCodebase>true</UseCodebase>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
+    <IncludeDebugSymbolsInLocalVSIXDeployment>true</IncludeDebugSymbolsInLocalVSIXDeployment>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    <CopyOutputSymbolsToOutputDirectory>true</CopyOutputSymbolsToOutputDirectory>
+    <VSSDKTargetPlatformRegRootSuffix>Exp</VSSDKTargetPlatformRegRootSuffix>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(DevEnvDir)devenv.exe</StartProgram>
+    <StartArguments>/rootsuffix Exp</StartArguments>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.0.32112.339" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2142" PrivateAssets="all" />
+    <!-- Visual Studio loads its own WebView2 and redirects older versions to it, so none ships here. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.1072.54" ExcludeAssets="runtime;build" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Design" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="source.extension.vsixmanifest" SubType="Designer" />
+    <VSCTCompile Include="Commands.vsct" ResourceName="Menus.ctmenu" />
+    <!-- Visual Studio reads menus from the VSPackage resource, so the menu table merges into it. -->
+    <EmbeddedResource Update="VSPackage.resx" MergeWithCTO="true" ManifestResourceName="VSPackage" />
+    <Content Include="bridge.js" IncludeInVSIX="true" Link="media\bridge.js" />
+    <Content Include="..\vscode\media\panel.html;..\vscode\media\preview.js;..\vscode\media\preview.css;..\vscode\media\icon.png;..\vscode\media\screenshot.png"
+             IncludeInVSIX="true" Link="media\%(Filename)%(Extension)" />
+    <Content Include="..\Renderer\*.cs;..\Renderer\*.csproj" IncludeInVSIX="true" Link="renderer\%(Filename)%(Extension)" />
+    <Content Include="..\..\dummy-data\**\*" IncludeInVSIX="true" Link="dummy-data\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="..\..\LICENSE" IncludeInVSIX="true" Link="LICENSE" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <!-- After Sdk.targets: the VSIX step needs the C# targets. -->
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
+</Project>

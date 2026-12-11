@@ -3,7 +3,6 @@ const fs = require('fs');
 const path = require('path');
 const vscode = require('vscode');
 const { RendererHost } = require('./renderer-host');
-const xaml = require('./xaml-edit');
 
 const DEFAULT_SETTINGS = { version: 'HeartGold', language: 'US', revision: null, hgEngine: false, beta: false, dark: true, size: 'view', zoom: 'fit', mouse: 'pick' };
 const SIZES = { view: [0, 0], small: [1100, 760], laptop: [1366, 768], full: [1920, 1080] };
@@ -44,6 +43,7 @@ class Preview {
     this.builtAt = 0;
     // The text drawn while a size is dragged, before it is written to the file.
     this.dragged = null;
+    this.dragSeq = 0;
     this.selected = null;
     // Clicks, wheel turns and keys for the picture shown, sent with the next drawing.
     this.inputs = [];
@@ -196,15 +196,13 @@ class Preview {
       this.selected = m.line ? { line: m.line, col: m.col } : null;
       this.sendAttributes();
     } else if (m.type === 'drag' && this.doc) {
-      const text = this.doc.getText();
-      const edits = xaml.editsFor(text, m.line, m.col, m.changes);
-      if (edits) { this.dragged = xaml.apply(text, edits); this.schedule(0); }
+      this.drag(m.line, m.col, m.changes);
     } else if (m.type === 'change' && this.doc) {
       this.dragged = null;
+      this.dragSeq++;
       this.write(m.line, m.col, m.changes);
     } else if (m.type === 'goto' && this.doc) {
-      const at = m.name && xaml.attributePosition(this.doc.getText(), m.line, m.col, m.name);
-      this.reveal(at ? at.line : m.line, at ? at.col : m.col);
+      this.goto(m.line, m.col, m.name);
     } else if (m.type === 'input' && this.doc) {
       this.inputs.push(...m.events);
       this.schedule(0);
@@ -231,25 +229,63 @@ class Preview {
     }
   }
 
+  /** In the renderer so VS Code and Visual Studio share one copy. */
+  askXaml(type, text, fields) {
+    return this.host.render({ type, xaml: text, ...fields });
+  }
+
   /** Sends the selected element's attributes and grid sizes as written. */
-  sendAttributes() {
+  async sendAttributes() {
     if (!this.doc || !this.selected) return;
-    const found = xaml.describe(this.doc.getText(), this.selected.line, this.selected.col);
-    this.post({ type: 'attributes', line: this.selected.line, col: this.selected.col, found });
+    const { line, col } = this.selected;
+    try {
+      const reply = await this.askXaml('describe', this.doc.getText(), { line, col });
+      this.post({ type: 'attributes', line, col, found: reply.found ?? null });
+    } catch { /* the renderer restarts, and the next drawing sends them again */ }
+  }
+
+  /** Draws a dragged size before it is written. Replies after the drop are ignored. */
+  async drag(line, col, changes) {
+    const seq = ++this.dragSeq;
+    try {
+      const reply = await this.askXaml('edits', this.doc.getText(), { line, col, changes });
+      if (seq !== this.dragSeq || reply.text == null) return;
+      this.dragged = reply.text;
+      this.schedule(0);
+    } catch { /* the drop writes the file anyway */ }
+  }
+
+  async goto(line, col, name) {
+    let at = null;
+    if (name) {
+      try { at = (await this.askXaml('position', this.doc.getText(), { line, col, name })).at; } catch { /* go to the element */ }
+    }
+    this.reveal(at ? at.line : line, at ? at.col : col);
   }
 
   /** One undoable edit of the file, touching only the changed attributes. */
   async write(line, col, changes) {
     const doc = this.doc;
-    const edits = xaml.editsFor(doc.getText(), line, col, changes);
-    if (!edits) {
-      this.post({ type: 'status', text: 'That element moved in the file. Click it again.', error: true });
+    // Typing during the round trip moves the offsets, so ask again.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const version = doc.version;
+      let reply;
+      try { reply = await this.askXaml('edits', doc.getText(), { line, col, changes }); } catch (e) {
+        this.post({ type: 'status', text: e.message, error: true });
+        return;
+      }
+      if (doc.version !== version) continue;
+      if (!reply.edits) {
+        this.post({ type: 'status', text: 'That element moved in the file. Click it again.', error: true });
+        return;
+      }
+      if (!reply.edits.length) { this.schedule(0); return; }
+      const edit = new vscode.WorkspaceEdit();
+      for (const e of reply.edits) edit.replace(doc.uri, new vscode.Range(doc.positionAt(e.start), doc.positionAt(e.end)), e.text);
+      if (!await vscode.workspace.applyEdit(edit)) this.post({ type: 'status', text: 'The file could not be changed.', error: true });
       return;
     }
-    if (!edits.length) { this.schedule(0); return; }
-    const edit = new vscode.WorkspaceEdit();
-    for (const e of edits) edit.replace(doc.uri, new vscode.Range(doc.positionAt(e.start), doc.positionAt(e.end)), e.text);
-    if (!await vscode.workspace.applyEdit(edit)) this.post({ type: 'status', text: 'The file could not be changed.', error: true });
+    this.post({ type: 'status', text: 'The file kept changing. Drag again.', error: true });
   }
 
   /** Opens where a resource key is defined, in any XAML file of the checkout. */
@@ -281,35 +317,16 @@ class Preview {
 
   post(message) { if (this.panel) this.panel.webview.postMessage(message); }
 
+  /** The panel page, from the template Visual Studio also fills. */
   html(webview) {
     const nonce = crypto.randomBytes(16).toString('base64');
-    const media = f => webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'media', f));
-    return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="${media('preview.css')}">
-<title>XAML preview</title></head>
-<body>
-<header class="bar">
-  <select id="version" title="Game"></select>
-  <select id="language" title="Language"></select>
-  <select id="revision" title="Revision" hidden></select>
-  <label class="check" title="hg-engine folder project"><input type="checkbox" id="hgEngine"> hg-engine</label>
-  <label class="check"><input type="checkbox" id="beta"> Beta</label>
-  <select id="theme" title="Theme"><option value="dark">Dark</option><option value="light">Light</option></select>
-  <select id="size" title="Window size"><option value="view">Normal size</option><option value="small">1100 x 760</option><option value="laptop">1366 x 768</option><option value="full">1920 x 1080</option></select>
-  <select id="mouse" title="What a click in the picture does"><option value="pick">Click picks a part</option><option value="use">Click uses the view</option></select>
-  <select id="zoom" title="Zoom"><option value="fit">Fit to panel</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select>
-</header>
-<div id="stale" class="notice" hidden>C# files changed since the preview was built. <button id="rebuild">Rebuild</button></div>
-<div id="closed" class="notice" hidden></div>
-<div class="line"><span id="status" class="status"></span><span id="shown" class="shown"></span></div>
-<div id="gated" class="gated" hidden></div>
-<section id="errors" class="list errors" hidden></section>
-<div class="work"><main id="shot" class="shot"></main><aside id="sizes" class="sizes" hidden></aside></div>
-<script nonce="${nonce}" src="${media('preview.js')}"></script>
-</body></html>`;
+    const media = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'media')) + '/';
+    const fill = {
+      csp: `default-src 'none'; img-src data:; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';`,
+      media, head: '', nonce,
+    };
+    const page = fs.readFileSync(path.join(this.context.extensionPath, 'media', 'panel.html'), 'utf8');
+    return page.replace(/\{\{(\w+)\}\}/g, (_, name) => fill[name]);
   }
 }
 

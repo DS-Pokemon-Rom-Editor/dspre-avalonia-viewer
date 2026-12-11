@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="guidPackage">
+    <Groups>
+      <Group guid="guidCommands" id="codeWindowGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_CODEWIN" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidCommands" id="openPreview" priority="0x0100" type="Button">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_WNDO_OTRWNDWS1" />
+        <Strings>
+          <ButtonText>DSPRE XAML Preview</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCommands" id="rebuildPreview" priority="0x0200" type="Button">
+        <Parent guid="guidCommands" id="codeWindowGroup" />
+        <Strings>
+          <ButtonText>Rebuild DSPRE XAML preview</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <CommandPlacements>
+    <CommandPlacement guid="guidCommands" id="openPreview" priority="0x0100">
+      <Parent guid="guidCommands" id="codeWindowGroup" />
+    </CommandPlacement>
+  </CommandPlacements>
+
+  <Symbols>
+    <GuidSymbol name="guidPackage" value="{6f6b1c2e-3d4a-4b8e-9c1f-2a7d5e8b4c30}" />
+    <GuidSymbol name="guidCommands" value="{8e2f4a61-7b3c-4d9e-a5f0-1c6b9d2e7a48}">
+      <IDSymbol name="codeWindowGroup" value="0x1000" />
+      <IDSymbol name="openPreview" value="0x0100" />
+      <IDSymbol name="rebuildPreview" value="0x0101" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

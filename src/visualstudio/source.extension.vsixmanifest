@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="Dspre.Viewer.VisualStudio.Mixone" Version="0.4.0" Language="en-US" Publisher="Shuckle Lord Mixone" />
+    <DisplayName>DSPRE XAML Preview</DisplayName>
+    <Description xml:space="preserve">Shows DSPRE's Avalonia views beside the XAML file, for any game and language, with or without hg-engine and beta. Dummy data fills the views, so no ROM is needed.
+
+Open an .axaml file under DSPRE.Avalonia. The preview opens beside it.
+
+Click a part to jump to its line and see its sizes. Drag an edge or a grid line to resize. Each drag is one undoable edit. Switch to "Click uses the view" to change tabs, scroll and type. Parts DSPRE hides are listed with the switch that shows them, and noted at the end of their lines.
+
+Needs a DSPRE checkout and the .NET SDK that builds it. The first preview builds a small renderer, which takes about a minute.
+
+By Shuckle Lord Mixone, for DSPRE. AGPL-3.0.</Description>
+    <MoreInfo>https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer</MoreInfo>
+    <License>LICENSE</License>
+    <GettingStartedGuide>https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer#readme</GettingStartedGuide>
+    <ReleaseNotes>https://github.com/DS-Pokemon-Rom-Editor/dspre-avalonia-viewer/releases</ReleaseNotes>
+    <Icon>media\icon.png</Icon>
+    <PreviewImage>media\screenshot.png</PreviewImage>
+    <Tags>dspre, pokemon, nds, avalonia, xaml, preview</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%|" />
+  </Assets>
+</PackageManifest>

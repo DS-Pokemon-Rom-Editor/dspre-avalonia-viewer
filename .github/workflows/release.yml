@@ -11,7 +11,11 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Windows, for Visual Studio's MSBuild.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,6 +25,11 @@ jobs:
         id: version
         run: |
           version=$(node -p "require('./src/vscode/package.json').version")
+          vs=$(sed -n 's/.*<Identity [^>]*Version="\([^"]*\)".*/\1/p' src/visualstudio/source.extension.vsixmanifest)
+          if [ "$vs" != "$version" ]; then
+            echo "::error::package.json says $version but the Visual Studio manifest says $vs."
+            exit 1
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
             echo "v$version is already released."
@@ -34,9 +43,19 @@ jobs:
         with:
           node-version: 24
 
-      - name: Package
+      - name: Package for VS Code
         if: steps.version.outputs.new == 'true'
         run: node src/vscode/pack.js
+
+      - name: Package for Visual Studio
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          msbuild=$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | head -1)
+          "$msbuild" src/visualstudio/Dspre.Viewer.VisualStudio.csproj -restore -nologo -v:m -nodeReuse:false \
+            -p:Configuration=Release -p:DeployExtension=false
+          cp src/visualstudio/bin/Release/net472/Dspre.Viewer.VisualStudio.vsix "out/dspre-xaml-preview-visualstudio-$VERSION.vsix"
 
       - name: Write release notes
         if: steps.version.outputs.new == 'true'

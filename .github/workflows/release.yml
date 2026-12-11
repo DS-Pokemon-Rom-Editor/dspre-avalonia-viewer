@@ -57,6 +57,36 @@ jobs:
             -p:Configuration=Release -p:DeployExtension=false
           cp src/visualstudio/bin/Release/net472/Dspre.Viewer.VisualStudio.vsix "out/dspre-xaml-preview-visualstudio-$VERSION.vsix"
 
+      # Gallery.pkgdef points Visual Studio at releases/latest/download/feed.xml
+      - name: Write the Visual Studio feed
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          cat > out/feed.xml <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <feed xmlns="http://www.w3.org/2005/Atom">
+            <title type="text">DSPRE XAML Preview</title>
+            <id>uuid:7ade96b0-385e-46a5-8575-3dd4b1fa0814;id=1</id>
+            <updated>$now</updated>
+            <entry>
+              <id>Dspre.Viewer.VisualStudio.Mixone</id>
+              <title type="text">DSPRE XAML Preview</title>
+              <summary type="text">Shows DSPRE's Avalonia views beside the XAML file, with dummy data and no ROM.</summary>
+              <published>$now</published>
+              <updated>$now</updated>
+              <author><name>Shuckle Lord Mixone</name></author>
+              <content type="application/octet-stream" src="https://github.com/$REPO/releases/download/v$VERSION/dspre-xaml-preview-visualstudio-$VERSION.vsix" />
+              <Vsix xmlns="http://schemas.microsoft.com/developer/vsx-syndication-schema/2010">
+                <Id>Dspre.Viewer.VisualStudio.Mixone</Id>
+                <Version>$VERSION</Version>
+              </Vsix>
+            </entry>
+          </feed>
+          EOF
+
       - name: Write release notes
         if: steps.version.outputs.new == 'true'
         run: |
@@ -74,4 +104,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "v$VERSION" out/*.vsix --target "$GITHUB_SHA" --title "DSPRE XAML Preview $VERSION" --notes-file notes.md
+        run: gh release create "v$VERSION" out/*.vsix out/feed.xml --target "$GITHUB_SHA" --title "DSPRE XAML Preview $VERSION" --notes-file notes.md

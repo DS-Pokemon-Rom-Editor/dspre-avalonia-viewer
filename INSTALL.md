@@ -13,6 +13,8 @@ Needs VS Code 1.95 or newer.
 3. Open the DSPRE folder and any `.axaml` file under `DSPRE.Avalonia`.
 4. Click the preview button at the top right of the file, or run **DSPRE: Open XAML preview**.
 
+The extension checks GitHub for a newer release once a day, unless `dspreViewer.checkForUpdates` is off.
+
 ### Visual Studio
 
 Needs Visual Studio 2022 or 2026.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="Dspre.Viewer.VisualStudio.Mixone" Version="0.4.0" Language="en-US" Publisher="Shuckle Lord Mixone" />
+    <Identity Id="Dspre.Viewer.VisualStudio.Mixone" Version="0.5.0" Language="en-US" Publisher="Shuckle Lord Mixone" />
     <DisplayName>DSPRE XAML Preview</DisplayName>
     <Description xml:space="preserve">Shows DSPRE's Avalonia views beside the XAML file, for any game and language, with or without hg-engine and beta. Dummy data fills the views, so no ROM is needed.
 
@@ -34,5 +34,6 @@ By Shuckle Lord Mixone, for DSPRE. AGPL-3.0.</Description>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
     <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%|" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="Gallery.pkgdef" />
   </Assets>
 </PackageManifest>

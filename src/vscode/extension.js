@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const vscode = require('vscode');
 const { RendererHost } = require('./renderer-host');
+const { startUpdateChecks } = require('./update');
 
 const DEFAULT_SETTINGS = { version: 'HeartGold', language: 'US', revision: null, hgEngine: false, beta: false, dark: true, size: 'view', zoom: 'fit', mouse: 'pick' };
 const SIZES = { view: [0, 0], small: [1100, 760], laptop: [1366, 768], full: [1920, 1080] };
@@ -354,6 +355,7 @@ function activate(context) {
       if (preview.panel && e.textEditor.document === preview.doc) preview.post({ type: 'cursor', line: e.selections[0].active.line + 1, col: e.selections[0].active.character + 1 });
     }),
   );
+  context.subscriptions.push(startUpdateChecks(context, log));
   // Lets scripted checks change settings.
   return { setSettings: settings => preview.receive({ type: 'settings', settings }) };
 }

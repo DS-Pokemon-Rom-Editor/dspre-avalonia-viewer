@@ -28,6 +28,13 @@ namespace Dspre.Viewer.Renderer
             /// <summary>The folder holding dummy-data.json and its icons.</summary>
             public string DummyData { get; set; }
             public List<InputEvent> Input { get; set; }
+            /// <summary>Null to draw, or "describe", "edits" or "position".</summary>
+            public string Type { get; set; }
+            public int Line { get; set; }
+            public int Col { get; set; }
+            public XamlChanges Changes { get; set; }
+            /// <summary>The attribute a "position" request looks for.</summary>
+            public string Name { get; set; }
         }
 
         private sealed class Reply
@@ -95,12 +102,35 @@ namespace Dspre.Viewer.Renderer
                     writer.WriteLine(JsonSerializer.Serialize(new { type = "error", message = "Bad request: " + e.Message }, Json));
                     continue;
                 }
+                if (request.Type != null)
+                {
+                    writer.WriteLine(JsonSerializer.Serialize(Xaml(request), Json));
+                    continue;
+                }
                 Reply reply = Handle(request, known);
                 reply.Restart = ViewRenderer.Tainted;
                 writer.WriteLine(JsonSerializer.Serialize(reply, Json));
                 if (reply.Restart) return 0;
             }
             return 0;
+        }
+
+        // Size panel requests: they read and edit the text only, so they never draw.
+        private static object Xaml(Request r)
+        {
+            string text = r.Xaml ?? "";
+            switch (r.Type)
+            {
+                case "describe":
+                    return new { type = "xaml", id = r.Id, found = XamlEdit.Describe(text, r.Line, r.Col) };
+                case "edits":
+                    List<TextEdit> edits = XamlEdit.EditsFor(text, r.Line, r.Col, r.Changes);
+                    return new { type = "xaml", id = r.Id, edits, text = edits == null ? null : XamlEdit.Apply(text, edits) };
+                case "position":
+                    return new { type = "xaml", id = r.Id, at = XamlEdit.AttributePosition(text, r.Line, r.Col, r.Name) };
+                default:
+                    return new { type = "error", id = r.Id, message = "Unknown request type " + r.Type };
+            }
         }
 
         private static Reply Handle(Request request, List<DumpSwitches.Dump> known)

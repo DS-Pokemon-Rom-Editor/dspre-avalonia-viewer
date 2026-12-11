@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="{{media}}preview.css">
+{{head}}
+<title>XAML preview</title></head>
+<body>
+<header class="bar">
+  <select id="version" title="Game"></select>
+  <select id="language" title="Language"></select>
+  <select id="revision" title="Revision" hidden></select>
+  <label class="check" title="hg-engine folder project"><input type="checkbox" id="hgEngine"> hg-engine</label>
+  <label class="check"><input type="checkbox" id="beta"> Beta</label>
+  <select id="theme" title="Theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+  <select id="size" title="Window size"><option value="view">Normal size</option><option value="small">1100 x 760</option><option value="laptop">1366 x 768</option><option value="full">1920 x 1080</option></select>
+  <select id="mouse" title="What a click in the picture does"><option value="pick">Click picks a part</option><option value="use">Click uses the view</option></select>
+  <select id="zoom" title="Zoom"><option value="fit">Fit to panel</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select>
+</header>
+<div id="stale" class="notice" hidden>C# files changed since the preview was built. <button id="rebuild">Rebuild</button></div>
+<div id="closed" class="notice" hidden></div>
+<div class="line"><span id="status" class="status"></span><span id="shown" class="shown"></span></div>
+<div id="gated" class="gated" hidden></div>
+<section id="errors" class="list errors" hidden></section>
+<div class="work"><main id="shot" class="shot"></main><aside id="sizes" class="sizes" hidden></aside></div>
+<script nonce="{{nonce}}" src="{{media}}preview.js"></script>
+</body></html>
